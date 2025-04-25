@@ -11,7 +11,7 @@ public class MainPage extends Utilities {
         PageFactory.initElements(driver,this);
     }
 
-    @CacheLookup
+
     @FindBy(id = "ctl00_FsiNavigator1_title")
     private WebElement favouritePageTab;
 

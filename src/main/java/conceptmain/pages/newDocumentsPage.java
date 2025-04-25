@@ -1,0 +1,68 @@
+package conceptmain.pages;
+
+import conceptmain.utilities.Utilities;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class newDocumentsPage extends Utilities {
+
+    public newDocumentsPage() {
+        PageFactory.initElements(driver, this);
+
+    }
+
+
+
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_TextBoxDocumentRef")
+    WebElement WODetailsTab;
+
+    public void fillWodetailsTab(String details){
+        WODetailsTab.sendKeys(details);
+    }
+
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_autoCompleteDocumentClass_comboBox_Input")
+    WebElement docClass;
+    public void selectDocClass(String docclass) throws InterruptedException {
+        docClass.click();
+        By showmore=By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_autoCompleteDocumentClass_comboBox_MoreResultsBox");
+        By option=By.xpath("//*[contains(text(),'"+docclass+"')]");
+        selectByClickingShowMore(option,showmore);
+
+    }
+
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_autoCompleteDocumentSubClass_comboBox_Input")
+    WebElement docSubClass;
+
+    public void selectDocSubClass(String subclass) throws InterruptedException {
+        docSubClass.click();
+        By subclassoption=By.xpath("//*[contains(text(),'"+subclass+"')]");
+        By showMore= By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_autoCompleteDocumentSubClass_comboBox_MoreResultsBox");
+        selectByClickingShowMore(subclassoption,showMore);
+    }
+
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_DropDownEnumListRepository_comboBox_Input")
+    WebElement repositoryTab;
+
+    public void selectrepository(String contractorName) throws InterruptedException {
+        repositoryTab.click();
+        By option=By.xpath("//*[contains(text(),'"+contractorName+"')]");
+        By showMore=By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_DropDownEnumListRepository_comboBox_MoreResultsBox");
+        selectByClickingShowMore(option,showMore);
+    }
+
+    @FindBy(css = "input[type='file']")
+    WebElement browseButton;
+
+    public void uploadDocument(){
+        browseButton.sendKeys("C:/PERSONAL/automation upload file/doc.docx");
+    }
+
+    @FindBy(id="ctl00_ctl00_ToolbarEx_SaveAndClose")
+    WebElement saveAndCloseButton;
+
+    public void clickonDocumentSaveAndCloseButton(){
+        saveAndCloseButton.click();
+    }
+}

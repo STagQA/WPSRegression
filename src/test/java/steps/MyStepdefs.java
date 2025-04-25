@@ -35,14 +35,14 @@ public class MyStepdefs {
         ut.waitpageload(2);
         String actual=mp.favouritePageTabText();
         Assert.assertTrue("Favourite Page assertion fails",actual.equals("Favourites"));
-        System.out.println(actual);
-        log.info("App launched successfully");
+        log.info("User is on Main Page app launched successfully");
     }
 
     @When("User click on Work Order Management Tab")
     public void userClickOnWorkOrderManagementTab() {
         ut.waitpageload(2);
         wom.clickOnworkOrderManagementTab();
+        log.info("User click on WO management Tab");
         String actual=wom.expectedTextofadvancedHelpdeskTab();
         Assert.assertTrue("asserting fails of WO managementTab",actual.trim().equals("Advanced Helpdesk"));
         log.info("Wo management:Advanced help desk assertion passed");

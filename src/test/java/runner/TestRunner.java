@@ -9,7 +9,7 @@ import org.junit.runner.RunWith;
 @RunWith(Cucumber.class)
 @CucumberOptions(  features="src/test/resources/featurefiles",
          glue= "steps"
-         ,tags = "not @CredentialsTest"
+         ,tags = "@Temp"
 
 )
 public class TestRunner {

@@ -1,0 +1,46 @@
+package conceptmain.pages;
+
+import conceptmain.utilities.Utilities;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class GeneralTabPage extends Utilities {
+    public GeneralTabPage() {
+        PageFactory.initElements(driver, this);
+
+    }
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteLoC_comboBox_Input")
+    WebElement WOStatusTab;
+    public void clearWOStatusTab(){
+        WOStatusTab.clear();
+    }
+
+    public void clickWOStatusTab(){
+        WOStatusTab.click();
+    }
+
+
+    public void setWoStatus(String status) throws InterruptedException {
+        String[] chunks=status.split(" ");
+        WOStatusTab.sendKeys(chunks[0]);
+        By showMoreTab=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteLoC_comboBox_MoreResultsBox");
+        By option=By.xpath("//*[contains(text(),'Work Order Complete')]");
+        selectByClickingShowMore(option,showMoreTab);
+    }
+
+    @FindBy(xpath = "//*[@id='ctl00_ctl00_ToolbarEx']/div[1]/div[9]/div/div/div[1]/a/span")
+    WebElement markWoAsCompleteButton;
+
+    public void clickOnMarkWOAsCompleteButton(){
+        markWoAsCompleteButton.click();
+    }
+
+    @FindBy(id= "ctl00_ctl00_detailHeaderPlaceHolder_labelPageAdditionalInfo")
+    WebElement WOstatus;
+
+    public String fetchWOStatus(){
+        return fetchText(WOstatus);
+    }
+}

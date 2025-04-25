@@ -1,13 +1,11 @@
 package conceptmain.pages;
 
 import conceptmain.utilities.Utilities;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.CacheLookup;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.FileWriter;
@@ -26,11 +24,11 @@ public class WOManagementPage extends Utilities {
 
     }
 
-    @CacheLookup
+
     @FindBy(id = "ctl00_FsiNavigator1_panelBar_i3")
     private WebElement workOrderManagementTab;
 
-    @CacheLookup
+
     @FindBy(xpath = "//*[text()='Advanced Helpdesk']")
     private WebElement advancedHelpdeskTab;
 
@@ -69,28 +67,46 @@ public class WOManagementPage extends Utilities {
         }
     }
 
-    @CacheLookup
+
     @FindBy(id = "ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteProblem_comboBox_Input")
     WebElement problemTypeTab;
 
-    @CacheLookup
+
     @FindBy(id = "ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteContract_comboBox_Input")
     WebElement contractTab;
 
-    @CacheLookup
+
     @FindBy(id = "ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteBuilding_comboBox_Input")
     WebElement buildingTab;
 
-    @CacheLookup
+
     @FindBy(id= "ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteLocation_comboBox_Input")
     WebElement locationTab;
 
 
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_autoCompleteCallerSource_comboBox_Input")
+    WebElement sourceTab;
 
-    public void generateWorkOrder(boolean answer,String problemTypeOption,String contractTypeOptions,String buildingTypeOptions,String locationTypeOptions) throws InterruptedException {
+
+    @FindBy(css = "#ctl00_ctl00_ToolbarEx > div > div:nth-child(1) > div > div > div.x-button.x-button-main > a > span")
+    WebElement saveWOButton;
+
+
+    @FindBy(xpath = "//*[@id='ctl00_ctl00_ctl31_container']")
+    WebElement duplicateWoDialogueBox;
+
+
+    @FindBy(id = "ctl00_ctl00_ctl31_ctl04")
+    WebElement saveDuplicateWOButton;
+
+
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_FsiEnumDropDownListServType")
+    WebElement serviceTypeTab;
+
+    public void generateWorkOrder(boolean answer,String problemTypeOption,String contractTypeOptions,String buildingTypeOptions,String locationTypeOptions,String sourceTypeOptions,String servType) throws InterruptedException {
+        String main = driver.getWindowHandle();
         By WOshowMoreID=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteProblem_comboBox_MoreResultsBox");
         if (answer) {
-            String main = driver.getWindowHandle();
             clickOnAdvancedHelpdeskTab();
             waitpageload(2);
             System.out.println(main);
@@ -112,30 +128,121 @@ public class WOManagementPage extends Utilities {
                     clickAndClearTab(buildingTab);
                     By selectBuildingFromOption=By.xpath("//*[contains(text(),'"+buildingTypeOptions+"')]");
                     selectByClickingShowMore(selectBuildingFromOption,WOshowMoreID);
+                    clickAndClearTab(sourceTab);
+                    By selectSourceFromOption=By.xpath("//*[contains(text(),'" +sourceTypeOptions+"')]");
+                    selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
                     clickAndClearTab(locationTab);
-                    By selectLocationFromOption=By.xpath("//*[contains(text(),'"+locationTypeOptions+"')]");
-
-                    /*
-                    clickAndClearTab(contractTab);
-                    WebElement contractTabOptions=driver.findElement(By.xpath("//*[contains(text(),'"+contractTabOption+"')]"));
-                    contractTabOptions.click();
-                    Thread.sleep(500);*/
-                   /* String currenturl = driver.getCurrentUrl();
+                    WebElement  selectLocationFromOption= driver.findElement(By.xpath("//*[contains(text(),'" +locationTypeOptions+ "')]"));
+                   /* selectByClickingShowMore(selectLocationFromOption,WOshowMoreID);*/
+                    clickUsingJavaScript(selectLocationFromOption);
+                    Thread.sleep(500);
+                    Select select = new Select(serviceTypeTab);
+                    select.selectByVisibleText(servType);
+                   /* selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);*/
+                    saveWOButton.click();
+                    Thread.sleep(5000);
+                    try {
+                        boolean duplicateWOBox = duplicateWoDialogueBox.isDisplayed();
+                        if (duplicateWOBox) {
+                            clickUsingJavaScript(saveDuplicateWOButton);
+                            System.out.println("Duplicate Wo created");
+                        }
+                    } catch (NoSuchElementException e) {
+                        System.out.println("Duplicate WO has not been created");
+                    }
+                    driver.manage().timeouts().implicitlyWait(Duration.ofMillis(5000));
+                    String currenturl = driver.getCurrentUrl();
                     WOContext.setSavedWOurl(currenturl);
                     System.out.println("new work order generated");
-                    break;*/
+                    break;
+
                 }
 
             }
 
         } else {
+            log.info(getSavedWOurl());
             System.out.println(getSavedWOurl());
-            driver.get(getSavedWOurl());
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("window.open(arguments[0])", getSavedWOurl());
+            Set<String> windows = driver.getWindowHandles();
+            for (String window : windows) {
+                if (!window.equals(main)) {
+                    driver.switchTo().window(window);
+                    break;
+                }
+            }
             waitpageload(2);
             System.out.println("old link open");
+
         }
 
     }
 
-    //Logic finishes over here
+
+    @FindBy(id = "ctl00_ctl00_detailHeaderPlaceHolder_labelDisplayText")
+    WebElement WOName;
+
+
+    public String returnWOName(){
+        String name=WOName.getDomAttribute("value");
+        return name;
+    }
+
+    @FindBy(id = "Fsi.Concept.Tasks.Entities.F_TASKS.Common.Events")
+    WebElement logNotesTab;
+
+    public void clickonlogNotesTab(){
+        logNotesTab.click();
+    }
+
+
+    @FindBy(id= "Fsi.Concept.Tasks.Entities.F_TASKS.Common.IssuedQuotes")
+    WebElement issuedQuotesTab;
+
+    public void clickonIssuedQuotes(){
+        issuedQuotesTab.click();
+    }
+
+
+
+
+
+    public void driverswitchToQuotePage(){
+        Set<String> allpages=driver.getWindowHandles();
+        System.out.println(allpages);
+        for (String window:allpages){
+            System.out.println(driver.switchTo().window(window).getTitle());
+            if (driver.getTitle().contains("New Entity")){
+                driver.switchTo().window(window);
+                break;
+            }
+
+        }
+        System.out.println(driver.getTitle());
+    }
+
+
+    @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.Edit")
+    WebElement generalTab;
+
+    public void clickOnGeneralTab(){
+        System.out.println(driver.getTitle());
+        waitTillElementisVisibleorclickable(generalTab);
+        generalTab.click();
+    }
+
+    @FindBy(id = "Fsi.Concept.Documents.Entities.DocumentAssignment.Common.ViewItems")
+    WebElement documentsTab;
+
+    public void clickOnDocumentsTab(){
+        ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);",documentsTab);
+        documentsTab.click();
+    }
+    @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.Financial")
+    WebElement financialsTab;
+
+    public void clickOnFInancialsTab(){
+        financialsTab.click();
+    }
 }

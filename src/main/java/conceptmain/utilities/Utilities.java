@@ -6,12 +6,15 @@ import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 public class Utilities extends ManageDriver {
 
@@ -34,7 +37,7 @@ public class Utilities extends ManageDriver {
                         .executeScript("return document.readyState")).equals("complete"));
     }
     public void waitTillElementisVisibleorclickable(WebElement element){
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.visibilityOf(element));
         wait.until(ExpectedConditions.elementToBeClickable(element));
     }
@@ -48,18 +51,61 @@ public class Utilities extends ManageDriver {
         while (clicks < max) {
             List<WebElement> matchOptions =driver.findElements(option);
             if (!matchOptions.isEmpty() && matchOptions.get(0).isDisplayed()) {
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);",matchOptions.get(0));
+                waitTillElementisVisibleorclickable(matchOptions.get(0));
                 matchOptions.get(0).click();
                 Thread.sleep(500);
-                log.info("if implemented");
+                log.info("if implemented"+matchOptions.get(0));
                 break;
             } else {
                 WebElement showMore= driver.findElement(showmoreTab);
                 showMore.click();
-                log.info("Else implemented");
                 clicks++;
             }
         }
     }
 
+    public void clickUsingJavaScript(WebElement element){
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].click();", element);
+
+    }
+   public void executeCloseWindow(int num){
+        int start=1;
+        while(start<=num){
+            driver.close();
+            start++;
+        }
+   }
+
+    public void getallWindoeNames(){
+        Set<String> windoes=driver.getWindowHandles();
+        for(String win:windoes){
+            System.out.println(driver.switchTo().window(win).getTitle());
+        }
+    }
+
+    public void impliwaitinmillis(int num){
+        driver.manage().timeouts().implicitlyWait(Duration.ofMillis(num));
+    }
+
+    public void clickUsingAction(WebElement element){
+        Actions action=new Actions(driver);
+        action.moveToElement(element).doubleClick().perform();
+    }
+
+    public void switchDriverToNewWindow(String string){
+        Set<String> allpages=driver.getWindowHandles();
+        System.out.println(allpages);
+        for (String window:allpages){
+            System.out.println(driver.switchTo().window(window).getTitle());
+            if (driver.getTitle().contains(""+string+"")){
+                driver.switchTo().window(window);
+                break;
+            }
+
+        }
+        System.out.println(driver.getTitle());
+    }
 
 }

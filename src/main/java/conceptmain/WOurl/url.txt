@@ -1,1 +1,1 @@
-https://stageconcept.dwp-estates-integrator.co.uk/DWPStagedEvo/!System/Tasks/F_TASKS/ViewF_TASKSItem.aspx?__referrer=%2fDWPStagedEvo%2f%21System%2fTasks%2fF_TASKS%2fViewF_TASKSItems.aspx%3f&id=-1
+https://stageconcept.dwp-estates-integrator.co.uk/DWPStagedEvo/!System/Tasks/F_TASKS/ViewF_TASKSItem.aspx?id=77129&RefreshOnClose=true
