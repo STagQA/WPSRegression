@@ -39,4 +39,9 @@ public class FinanceTabSteps {
     public void userClickOnFinancialSaveButton() {
         nfp.clickOnFinanceSaveButton();
     }
+
+    @And("User fills Actual time as {string} hours and {string} minutes")
+    public void userFillsActualTimeAsHoursAndMinutes(String hours, String minutes) {
+        nfp.fillActualTIme(hours,minutes);
+    }
 }

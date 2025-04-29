@@ -18,6 +18,18 @@ public class newFinancePage extends Utilities {
         actualStockTab.sendKeys(number);
     }
 
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSFinancialsEditor_ctl00_FlexTimeSpanTimeTaken_textBoxHours")
+    WebElement actualHoursTab;
+
+    public void fillActualTIme(String time,String minutes){
+        actualHoursTab.clear();
+        actualHoursTab.sendKeys(time);
+        actualMinutesTab.clear();
+        actualMinutesTab.sendKeys(minutes);
+    }
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSFinancialsEditor_ctl00_FlexTimeSpanTimeTaken_TextBox")
+    WebElement actualMinutesTab;
+
     @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSFinancialsEditor_ctl00_FlexNumericTextBoxLabourCostActual_NumericTextBox")
     WebElement actualLabour;
 

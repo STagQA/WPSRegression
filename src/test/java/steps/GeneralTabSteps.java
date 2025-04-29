@@ -54,4 +54,23 @@ public class GeneralTabSteps {
         String actual=gp.fetchWOStatus();
         System.out.println(actual);
     }
+
+    @And("User click on save button of General tab")
+    public void userClickOnSaveButtonOfGeneralTab() {
+        gp.clickOnSaveButton();
+    }
+
+    @And("User click on AssignTab")
+    public void userClickOnAssignTab() {
+        gp.clickOnAssignTab();
+
+    }
+
+    @And("User click on Assign Resource Tab")
+    public void userClickOnAssignResourceTab() {
+        gp.clickOnAssignResourcesTab();
+        ut.getallWindoeNames();
+        ut.switchDriverToNewWindow("\n" +
+                "\tNew Entity");
+    }
 }

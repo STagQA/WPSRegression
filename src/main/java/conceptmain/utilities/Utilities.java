@@ -108,4 +108,8 @@ public class Utilities extends ManageDriver {
         System.out.println(driver.getTitle());
     }
 
+    public String getCurrentWindowName(){
+       return driver.getTitle();
+    }
+
 }

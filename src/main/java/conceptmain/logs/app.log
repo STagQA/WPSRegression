@@ -2182,3 +2182,398 @@
 25-04-2025 22:20:40 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (9254d407b3627e674d28f24da17714c9)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
 25-04-2025 22:21:12 INFO  LogNotesSteps:54 - L1 Quote Review 
 25-04-2025 22:21:29 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (9254d407b3627e674d28f24da17714c9)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 08:53:28 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 08:53:28 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 08:53:28 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 08:53:39 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a23ad776729529734e739a4c658a0fb8)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 08:53:39 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a23ad776729529734e739a4c658a0fb8)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 08:53:40 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a23ad776729529734e739a4c658a0fb8)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 08:53:41 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a23ad776729529734e739a4c658a0fb8)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 08:53:47 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:460 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 08:53:50 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 08:53:54 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a23ad776729529734e739a4c658a0fb8)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 08:54:27 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 08:54:44 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a23ad776729529734e739a4c658a0fb8)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 09:04:39 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 09:04:39 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 09:04:39 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 09:04:50 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (e02b0f68300aa3853f77d1da247dcf6f)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 09:04:51 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (e02b0f68300aa3853f77d1da247dcf6f)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 09:04:51 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (e02b0f68300aa3853f77d1da247dcf6f)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 09:04:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (e02b0f68300aa3853f77d1da247dcf6f)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 09:05:00 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:461 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 09:05:03 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 09:05:09 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (e02b0f68300aa3853f77d1da247dcf6f)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 09:05:41 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 09:05:58 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (e02b0f68300aa3853f77d1da247dcf6f)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 09:11:40 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 09:11:40 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 09:11:40 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 09:11:50 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (466ee28d1a8e49147f79577def67a3fd)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 09:11:51 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (466ee28d1a8e49147f79577def67a3fd)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 09:11:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (466ee28d1a8e49147f79577def67a3fd)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 09:11:53 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (466ee28d1a8e49147f79577def67a3fd)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 09:12:01 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:462 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 09:12:04 INFO  LogNotesSteps:36 - No selection
+28-04-2025 09:12:07 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (466ee28d1a8e49147f79577def67a3fd)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 09:12:40 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 09:12:57 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (466ee28d1a8e49147f79577def67a3fd)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 09:13:08 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 09:13:25 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (466ee28d1a8e49147f79577def67a3fd)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 09:16:42 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 09:16:42 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 09:16:42 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 09:16:42 INFO  Utilities:164 - https://stageconcept.dwp-estates-integrator.co.uk/DWPStagedEvo/!System/Tasks/F_TASKS/ViewF_TASKSItem.aspx?id=77140&RefreshOnClose=true
+28-04-2025 09:16:43 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:462 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 09:16:46 INFO  LogNotesSteps:36 - L2 Asset Team Quote Review
+28-04-2025 09:16:50 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (62d6953ca3b027a9364b93b379d5007d)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 09:17:23 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 09:17:31 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (62d6953ca3b027a9364b93b379d5007d)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 09:17:41 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 09:17:49 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (62d6953ca3b027a9364b93b379d5007d)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 09:19:37 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 09:19:37 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 09:19:37 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 09:19:37 INFO  Utilities:164 - https://stageconcept.dwp-estates-integrator.co.uk/DWPStagedEvo/!System/Tasks/F_TASKS/ViewF_TASKSItem.aspx?id=77140&RefreshOnClose=true
+28-04-2025 09:19:39 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:462 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 09:19:41 INFO  LogNotesSteps:36 - L4 Quote Approval Required
+28-04-2025 09:19:45 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (81a89fcfcfdc32227cb76947b75e0837)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 09:20:18 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 09:20:26 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (81a89fcfcfdc32227cb76947b75e0837)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 09:20:36 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 09:20:44 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (81a89fcfcfdc32227cb76947b75e0837)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 09:20:48 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 09:20:56 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (81a89fcfcfdc32227cb76947b75e0837)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 09:48:00 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 09:48:00 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 09:48:00 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 09:48:11 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 09:48:12 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 09:48:13 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 09:48:14 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 09:48:23 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:463 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 09:48:26 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 09:48:30 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 09:49:02 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 09:49:20 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 09:49:31 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 09:49:48 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 09:49:52 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 09:50:09 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3f0d877d56311b5ce40623c92711381a)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 09:52:24 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 09:52:25 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 09:52:25 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 09:52:35 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 09:52:36 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 09:52:37 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 09:52:38 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 09:52:45 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:464 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 09:52:48 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 09:52:51 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 09:53:24 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 09:53:41 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 09:53:52 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 09:54:09 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 09:54:13 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 09:54:30 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 09:54:43 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 09:54:45 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7e7bc73188567cf88a6db92833172111)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 09:58:43 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 09:58:43 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 09:58:43 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 09:58:54 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (21d34858137b4a8448be6fb2600d04fd)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 09:58:55 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (21d34858137b4a8448be6fb2600d04fd)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 09:58:55 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (21d34858137b4a8448be6fb2600d04fd)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 09:58:56 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (21d34858137b4a8448be6fb2600d04fd)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 09:59:05 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:465 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 09:59:08 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 09:59:12 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (21d34858137b4a8448be6fb2600d04fd)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 09:59:45 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:00:02 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (21d34858137b4a8448be6fb2600d04fd)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:01:53 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:01:54 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:01:54 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:02:04 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:02:05 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:02:06 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:02:07 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:02:16 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:466 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:02:19 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 10:02:23 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:02:56 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:03:13 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:03:24 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:03:41 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:03:46 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:04:03 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:04:17 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:04:19 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:04:24 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cbb5eb4a67939512b30420cb7846a5af)] -> xpath: //*[contains(text(),'Work Order Complete')]]
+28-04-2025 10:07:55 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:07:55 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:07:55 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:08:06 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:08:07 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:08:08 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:08:09 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:08:18 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:467 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:08:21 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 10:08:25 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:08:58 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:09:16 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:09:26 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:09:43 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:09:47 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:10:04 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:10:19 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:10:21 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:10:26 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (ba1a7b0b5ca4b48642774ca5016b09df)] -> xpath: //*[contains(text(),'Work Order Complete')]]
+28-04-2025 10:14:23 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:14:23 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:14:23 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:14:34 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:14:35 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:14:36 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:14:37 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:14:45 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:468 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:14:47 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 10:14:51 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:15:24 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:15:41 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:15:51 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:16:09 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:16:14 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:16:31 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:16:43 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:16:46 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:16:50 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'Work Order Complete')]]
+28-04-2025 10:16:59 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a5fd635f30035a80fb0f6c13e9ef884c)] -> xpath: //*[contains(text(),'Work Order Complete')]]
+28-04-2025 10:19:30 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:19:31 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:19:31 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:19:41 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:19:42 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:19:43 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:19:44 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:19:52 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:469 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:19:55 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 10:19:58 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:20:31 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:20:48 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:20:59 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:21:16 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:21:21 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:21:37 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:21:50 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:21:53 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a524c67451168271f9f06356164be98a)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:24:17 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:24:18 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:24:18 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:24:28 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:24:29 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:24:30 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:24:31 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:24:39 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:470 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:24:41 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 10:24:45 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:25:18 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:25:35 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:25:46 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:26:02 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:26:07 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:26:25 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:26:39 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:26:41 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:26:45 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[text()='Work Complete on Site']]
+28-04-2025 10:26:54 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (b59f279a0ec35ba6cc1b2d8d0c5f0559)] -> xpath: //*[text()='Work Order Complete']]
+28-04-2025 10:31:42 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:31:42 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:31:42 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:31:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:31:53 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:31:54 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:31:55 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:32:03 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:471 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:32:06 INFO  LogNotesSteps:36 - No selection
+28-04-2025 10:32:11 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:32:44 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:33:01 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:33:12 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:33:30 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:33:35 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:33:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:34:05 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:34:08 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:34:12 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7d89b20f9c5af737edfc10b10d3784af)] -> xpath: //*[text()='Work Complete on Site']]
+28-04-2025 10:34:47 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:34:47 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:34:47 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:34:58 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:34:59 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:34:59 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:35:00 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:35:09 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:472 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:35:12 INFO  LogNotesSteps:36 - No selection
+28-04-2025 10:35:16 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:35:49 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:36:06 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:36:17 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:36:34 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:36:39 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:36:55 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:37:08 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:37:11 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:37:15 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (12d4218572ce12c0e62bd5fe74508749)] -> xpath: //*[text()='Work Complete on Site']]
+28-04-2025 10:38:03 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:38:03 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:38:03 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:38:13 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:38:14 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:38:15 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:38:16 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:38:26 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:473 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:38:29 INFO  LogNotesSteps:36 - Quote Required
+28-04-2025 10:38:32 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:39:05 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:39:23 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:39:34 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:39:51 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:39:55 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:40:12 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:40:26 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:40:29 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:40:33 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[text()='Work Complete on Site']]
+28-04-2025 10:40:42 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (cf315189f0259a8ce3fd04097c734600)] -> xpath: //*[text()='Work Order Complete']]
+28-04-2025 10:42:45 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:42:46 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:42:46 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:42:56 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:42:57 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:42:58 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:42:59 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:43:08 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:474 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:43:11 INFO  LogNotesSteps:36 - No selection
+28-04-2025 10:43:15 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:43:47 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:44:05 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:44:16 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:44:33 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:44:37 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:44:54 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:45:07 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:45:09 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:45:13 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[text()='Work Complete on Site']]
+28-04-2025 10:45:23 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (a7dd907f33c35187b67fda5e668e312b)] -> xpath: //*[text()='Work Order Complete']]
+28-04-2025 10:47:45 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 10:47:45 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 10:47:46 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 10:47:56 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[contains(text(),'Air Con | HS- Air Con Fault - Repair - ')]]
+28-04-2025 10:47:57 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[contains(text(),'CWR - Cushman & Wakefield Reactive')]]
+28-04-2025 10:47:58 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 10:47:58 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 10:48:07 INFO  WOCreateSteps:27 - Created WorkOrder NameCWR:475 - Air Con | HS- Air Con Fault - Repair
+28-04-2025 10:48:10 INFO  LogNotesSteps:36 - No selection
+28-04-2025 10:48:14 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[contains(text(),' Ravi Somayajula')]]
+28-04-2025 10:48:47 INFO  LogNotesSteps:54 - L1 Quote Review 
+28-04-2025 10:49:04 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[text()='L1 Quote Review Complete']]
+28-04-2025 10:49:15 INFO  LogNotesSteps:54 - L2 Asset Team Quote Review
+28-04-2025 10:49:32 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[text()='L2 Asset Team Review Complete']]
+28-04-2025 10:49:36 INFO  LogNotesSteps:54 - L4 Quote Approval Required
+28-04-2025 10:49:53 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[text()='L4 Quote Review Complete']]
+28-04-2025 10:50:06 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[contains(text(),'Completion Certificates')]]
+28-04-2025 10:50:09 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[contains(text(),'Cushman & Wakefield')]]
+28-04-2025 10:50:13 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[text()='Work Complete on Site']]
+28-04-2025 10:50:23 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (7f58500e6ba84fc77cb6e7a7f133991e)] -> xpath: //*[text()='Work Order Complete']]
+28-04-2025 10:50:41 INFO  LogNotesSteps:54 - Pre Invoice Audit
+28-04-2025 11:20:49 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 11:20:49 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 11:20:49 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 12:26:29 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 12:26:30 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 12:26:30 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 12:27:03 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (285c8104ce929a732ce29afe088bbe9e)] -> xpath: //*[contains(text(),'Compliment - ')]]
+28-04-2025 12:27:04 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (285c8104ce929a732ce29afe088bbe9e)] -> xpath: //*[contains(text(),'test painter 2 - test')]]
+28-04-2025 12:27:05 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (285c8104ce929a732ce29afe088bbe9e)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 12:27:06 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (285c8104ce929a732ce29afe088bbe9e)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 12:27:15 INFO  WOCreateSteps:27 - Created WorkOrder Name373 - Compliment
+28-04-2025 12:29:52 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 12:29:52 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 12:29:52 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 12:30:25 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (f005d5fc12450755b569051e0ce9ea9e)] -> xpath: //*[contains(text(),'Compliment - ')]]
+28-04-2025 12:30:26 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (f005d5fc12450755b569051e0ce9ea9e)] -> xpath: //*[contains(text(),'test painter 2 - test')]]
+28-04-2025 12:30:27 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (f005d5fc12450755b569051e0ce9ea9e)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 12:30:28 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (f005d5fc12450755b569051e0ce9ea9e)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 12:30:36 INFO  WOCreateSteps:27 - Created WorkOrder Name374 - Compliment
+28-04-2025 12:48:01 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 12:48:01 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 12:48:01 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 12:48:35 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3a849c259a26419056b307a883a80c1e)] -> xpath: //*[contains(text(),'Compliment - ')]]
+28-04-2025 12:48:35 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3a849c259a26419056b307a883a80c1e)] -> xpath: //*[contains(text(),'test painter 2 - test')]]
+28-04-2025 12:48:36 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3a849c259a26419056b307a883a80c1e)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 12:48:37 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3a849c259a26419056b307a883a80c1e)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 12:48:45 INFO  WOCreateSteps:27 - Created WorkOrder Name375 - Compliment
+28-04-2025 15:29:04 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 15:29:04 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 15:29:04 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 15:29:37 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (edeba20039d55d0e592e211bb8a9acfd)] -> xpath: //*[contains(text(),'Complaint - ')]]
+28-04-2025 15:29:38 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (edeba20039d55d0e592e211bb8a9acfd)] -> xpath: //*[contains(text(),'TRC - Training Compliments & Complaints  Contract')]]
+28-04-2025 15:29:39 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (edeba20039d55d0e592e211bb8a9acfd)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 15:29:40 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (edeba20039d55d0e592e211bb8a9acfd)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 15:29:48 INFO  WOCreateSteps:27 - Created WorkOrder NameTRC:112 - Complaint
+28-04-2025 15:29:51 INFO  LogNotesSteps:36 - Comp Raised
+28-04-2025 16:05:16 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 16:05:16 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 16:05:16 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 16:05:50 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (17581552b634f01185d3c170c81bcdfc)] -> xpath: //*[contains(text(),'Complaint - ')]]
+28-04-2025 16:05:51 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (17581552b634f01185d3c170c81bcdfc)] -> xpath: //*[contains(text(),'TRC - Training Compliments & Complaints  Contract')]]
+28-04-2025 16:05:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (17581552b634f01185d3c170c81bcdfc)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 16:05:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (17581552b634f01185d3c170c81bcdfc)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 16:06:00 INFO  WOCreateSteps:27 - Created WorkOrder NameTRC:113 - Complaint
+28-04-2025 16:06:03 INFO  LogNotesSteps:36 - Comp Raised
+28-04-2025 16:10:18 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 16:10:18 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 16:10:18 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 16:10:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (0c865aa53f5f7dc4555cf26e6c709eb1)] -> xpath: //*[contains(text(),'Complaint - ')]]
+28-04-2025 16:10:53 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (0c865aa53f5f7dc4555cf26e6c709eb1)] -> xpath: //*[contains(text(),'TRC - Training Compliments & Complaints  Contract')]]
+28-04-2025 16:10:54 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (0c865aa53f5f7dc4555cf26e6c709eb1)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 16:10:54 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (0c865aa53f5f7dc4555cf26e6c709eb1)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 16:11:02 INFO  WOCreateSteps:27 - Created WorkOrder NameTRC:114 - Complaint
+28-04-2025 16:11:05 INFO  LogNotesSteps:36 - Comp Raised
+28-04-2025 16:13:10 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 16:13:10 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 16:13:10 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 16:13:44 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3eb343788cdc2d596b27f2035c5653fa)] -> xpath: //*[contains(text(),'Complaint - ')]]
+28-04-2025 16:13:44 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3eb343788cdc2d596b27f2035c5653fa)] -> xpath: //*[contains(text(),'TRC - Training Compliments & Complaints  Contract')]]
+28-04-2025 16:13:45 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3eb343788cdc2d596b27f2035c5653fa)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 16:13:46 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (3eb343788cdc2d596b27f2035c5653fa)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 16:13:54 INFO  WOCreateSteps:27 - Created WorkOrder NameTRC:115 - Complaint
+28-04-2025 16:13:57 INFO  LogNotesSteps:36 - Comp Raised
+28-04-2025 16:14:58 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 16:14:58 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 16:14:58 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 16:15:31 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (53ce136a541946a3a1ebbac2822940c6)] -> xpath: //*[contains(text(),'Complaint - ')]]
+28-04-2025 16:15:32 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (53ce136a541946a3a1ebbac2822940c6)] -> xpath: //*[contains(text(),'TRC - Training Compliments & Complaints  Contract')]]
+28-04-2025 16:15:33 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (53ce136a541946a3a1ebbac2822940c6)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 16:15:34 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (53ce136a541946a3a1ebbac2822940c6)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 16:15:42 INFO  WOCreateSteps:27 - Created WorkOrder NameTRC:116 - Complaint
+28-04-2025 16:15:44 INFO  LogNotesSteps:36 - Comp Raised
+28-04-2025 16:15:49 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (53ce136a541946a3a1ebbac2822940c6)] -> xpath: //*[text()='TRN0001 - Training']]
+28-04-2025 16:17:13 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 16:17:14 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 16:17:14 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 16:17:47 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (260d60d9d7765f3d3ffa1662f922a0cb)] -> xpath: //*[contains(text(),'Complaint - ')]]
+28-04-2025 16:17:48 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (260d60d9d7765f3d3ffa1662f922a0cb)] -> xpath: //*[contains(text(),'TRC - Training Compliments & Complaints  Contract')]]
+28-04-2025 16:17:49 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (260d60d9d7765f3d3ffa1662f922a0cb)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 16:17:49 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (260d60d9d7765f3d3ffa1662f922a0cb)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 16:17:57 INFO  WOCreateSteps:27 - Created WorkOrder NameTRC:117 - Complaint
+28-04-2025 16:18:00 INFO  LogNotesSteps:36 - Comp Raised
+28-04-2025 16:20:01 INFO  MyStepdefs:38 - User is on Main Page app launched successfully
+28-04-2025 16:20:01 INFO  MyStepdefs:45 - User click on WO management Tab
+28-04-2025 16:20:01 INFO  MyStepdefs:48 - Wo management:Advanced help desk assertion passed
+28-04-2025 16:20:35 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (5b763db0ed960b2417cd75b0d442ecf3)] -> xpath: //*[contains(text(),'Complaint - ')]]
+28-04-2025 16:20:35 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (5b763db0ed960b2417cd75b0d442ecf3)] -> xpath: //*[contains(text(),'TRC - Training Compliments & Complaints  Contract')]]
+28-04-2025 16:20:36 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (5b763db0ed960b2417cd75b0d442ecf3)] -> xpath: //*[contains(text(),'000000 - Whole Estate')]]
+28-04-2025 16:20:37 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (5b763db0ed960b2417cd75b0d442ecf3)] -> xpath: //*[contains(text(),'Email - Other')]]
+28-04-2025 16:20:45 INFO  WOCreateSteps:27 - Created WorkOrder NameTRC:118 - Complaint
+28-04-2025 16:20:48 INFO  LogNotesSteps:36 - Comp Raised
+28-04-2025 16:20:52 INFO  Utilities:58 - if implemented[[ChromeDriver: chrome on windows (5b763db0ed960b2417cd75b0d442ecf3)] -> xpath: //*[text()='TRN0001 - Training']]

@@ -26,7 +26,7 @@ public class GeneralTabPage extends Utilities {
         String[] chunks=status.split(" ");
         WOStatusTab.sendKeys(chunks[0]);
         By showMoreTab=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteLoC_comboBox_MoreResultsBox");
-        By option=By.xpath("//*[contains(text(),'Work Order Complete')]");
+        By option=By.xpath("//*[text()='"+status+"']");
         selectByClickingShowMore(option,showMoreTab);
     }
 
@@ -42,5 +42,25 @@ public class GeneralTabPage extends Utilities {
 
     public String fetchWOStatus(){
         return fetchText(WOstatus);
+    }
+
+    @FindBy(id="ctl00_ctl00_ToolbarEx_Save")
+    WebElement saveButton;
+
+    public void clickOnSaveButton(){
+        saveButton.click();
+    }
+    @FindBy(id="ctl00_ctl00_ToolbarEx_AssignResource")
+    WebElement assignTab;
+
+    public void clickOnAssignTab(){
+        assignTab.click();
+    }
+
+    @FindBy(xpath = "//*[text()='Assign Resource']")
+    WebElement assignresourceTab;
+
+    public void clickOnAssignResourcesTab(){
+        assignresourceTab.click();
     }
 }

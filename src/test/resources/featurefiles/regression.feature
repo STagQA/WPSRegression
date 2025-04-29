@@ -33,7 +33,7 @@ Feature: Happy path scenarios
     And User click on GeneralTab
     And Verify status as "Status: HISTORY-COMPLETE"
 
-  @SC002 @Temp
+  @SC002 @Regression @CoreNI
   Scenario:To generate/Create 100%-Billable Work Order
     Given User lands on MainPage
     When User click on Work Order Management Tab
@@ -49,3 +49,62 @@ Feature: Happy path scenarios
     And User click on Save and close Button of LognoteTab
     And User click on GeneralTab
     And User click on LogNote Tab
+    And On Lognote Page user check WO status as "L2 Asset Team Quote Review"
+    Then User Generate Lognote for "L2 Asset Team Review Complete"
+    And User click on Save and close Button of LognoteTab
+    And User click on GeneralTab
+    And On Lognote Page user check WO status as "L4 Quote Approval Required"
+    Then User Generate Lognote for "L4 Quote Review Complete"
+    And User click on Save and close Button of LognoteTab
+    And User click on GeneralTab
+    And User click on Financials Tab
+    And User fills Actual Stock as "400" and Actual labour as "400"
+    And User fills Actual time as "05" hours and "00" minutes
+    And User Click on Financial Save Button
+    And User click on GeneralTab
+    And User click on LogNote Tab
+    And User click on Documents Tab
+    And User fill WO details as "Air Con | HS- Air Con Fault - Repair - " class as "Completion Certificates" and Sub class as "Completion Certificates"
+    And Select reposiratory as "Cushman & Wakefield"
+    And User Upload document
+    And User click on Save and close Button of DocumentTab
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Work Complete on Site"
+    And User click on save button of General tab
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Work Order Complete"
+    And User click on save button of General tab
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And User click on LogNote Tab
+    And On Lognote Page user check WO status as "Pre Invoice Audit"
+
+  @SC006a
+  Scenario: TO Create Compliment WO on Concept
+    Given User lands on MainPage
+    When User click on Work Order Management Tab
+    And User click on AdvancedHelpDesk and create new WO with "Compliment - ","test painter 2 - test","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Non Billable" credentials
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    Then Click On Mark Work Order As Complete
+    And User click on LogNote Tab
+    Then User verify status as "Status: HISTORY-COMPLETE" from top right Status tab
+
+  @SC006 @Temp
+  Scenario: To create Complain Wo on Concept
+    Given User lands on MainPage
+    When User click on Work Order Management Tab
+    And User click on AdvancedHelpDesk and create new WO with "Complaint - ","TRC - Training Compliments & Complaints  Contract","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Non Billable" credentials
+    And User click on LognotesTab and check WO status and verify it is "Comp Raised"
+    And User click on GeneralTab
+    And User click on AssignTab
+    And User click on Assign Resource Tab
+    And User assign "TRN0001 - Training" as Resources
+    And User click on save and close Button of AssignResourceTab
+    And User click on WO Status tab and clear it
+    And User select option as "Acknowledged"
+    And User click on save button of General tab
+    And User click on LognotesTab and check WO status and verify it is "Acknowledged"

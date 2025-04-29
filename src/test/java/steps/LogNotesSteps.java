@@ -83,4 +83,14 @@ public class LogNotesSteps {
         Thread.sleep(500);
         System.out.println("click on lognotestab");
     }
+
+
+    @Then("User verify status as {string} from top right Status tab")
+    public void userVerifyStatusAsFromTopRightStatusTab(String string) {
+        String actual=lp.fetchTopRIghtStatusTabInfo();
+        String expected = string;
+        SoftAssertions softly= new SoftAssertions();
+        softly.assertThat(actual).isEqualTo(expected);
+        softly.assertAll();
+    }
 }

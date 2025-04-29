@@ -27,5 +27,11 @@ public class LognotesPage extends Utilities {
         logNotePlusSignButton.click();
     }
 
+    @FindBy(id="ctl00_ctl00_detailHeaderPlaceHolder_labelPageAdditionalInfo")
+    WebElement toprightStatusTab;
+
+    public String fetchTopRIghtStatusTabInfo(){
+       return fetchText(toprightStatusTab);
+    }
 
 }
