@@ -12,6 +12,7 @@ import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -41,7 +42,14 @@ public class Utilities extends ManageDriver {
         wait.until(ExpectedConditions.visibilityOf(element));
         wait.until(ExpectedConditions.elementToBeClickable(element));
     }
+
+    public void waitTillElementCLickableBy(By by){
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.elementToBeClickable(by));
+    }
+
     public void clickAndClearTab(WebElement element){
+        waitTillElementisVisibleorclickable(element);
         element.click();
         element.clear();
     }
@@ -52,8 +60,10 @@ public class Utilities extends ManageDriver {
             List<WebElement> matchOptions =driver.findElements(option);
             if (!matchOptions.isEmpty() && matchOptions.get(0).isDisplayed()) {
                 ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);",matchOptions.get(0));
+                Thread.sleep(500);
                 waitTillElementisVisibleorclickable(matchOptions.get(0));
-                matchOptions.get(0).click();
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();",matchOptions.get(0));
+               /* matchOptions.get(0).click();*/
                 Thread.sleep(500);
                 log.info("if implemented"+matchOptions.get(0));
                 break;
@@ -84,7 +94,18 @@ public class Utilities extends ManageDriver {
             System.out.println(driver.switchTo().window(win).getTitle());
         }
     }
+    public void switchTONumberedWindow(int position) throws InterruptedException {
+        Set<String> allWindows=driver.getWindowHandles();
+        List<String> handleList=new ArrayList<>(allWindows);
+        int index=position-1;
 
+        if(index<0 || index>=handleList.size()) throw new InterruptedException("Invalid window position: " + position +
+                ". Only " + handleList.size() + " windows currently open");
+
+        String targethandle=handleList.get(index);
+        driver.switchTo().window(targethandle);
+
+    }
     public void impliwaitinmillis(int num){
         driver.manage().timeouts().implicitlyWait(Duration.ofMillis(num));
     }
@@ -111,5 +132,9 @@ public class Utilities extends ManageDriver {
     public String getCurrentWindowName(){
        return driver.getTitle();
     }
+    public void maximizeWindow(){
+        driver.manage().window().maximize();
+    }
+
 
 }

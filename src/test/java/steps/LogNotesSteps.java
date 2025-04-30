@@ -30,7 +30,7 @@ public class LogNotesSteps {
 
     @And("User click on LognotesTab and check WO status and verify it is {string}")
     public void userClickOnLognotesTabAndCheckWOStatusAndVerifyItIs(String Expected) throws InterruptedException {
-        Thread.sleep(2000);
+        Thread.sleep(5000);
         wom.clickonlogNotesTab();
         String actual=lp.fetch_WO_Status();
         log.info(actual);
@@ -78,6 +78,7 @@ public class LogNotesSteps {
 
     @And("User click on LogNote Tab")
     public void userClickOnLogNoteTab() throws InterruptedException {
+        ut.waitpageload(3);
         Thread.sleep(5000);
         wom.clickonlogNotesTab();
         Thread.sleep(500);
@@ -92,5 +93,11 @@ public class LogNotesSteps {
         SoftAssertions softly= new SoftAssertions();
         softly.assertThat(actual).isEqualTo(expected);
         softly.assertAll();
+    }
+
+    @And("User make comment as {string}")
+    public void userMakeCommentAs(String string) {
+        nlp.clickAndClearCommentBox();
+        nlp.commentOnLogNoteTab(string);
     }
 }

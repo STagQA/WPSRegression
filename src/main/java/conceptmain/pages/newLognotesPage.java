@@ -17,7 +17,6 @@ public class newLognotesPage extends Utilities {
 
     @FindBy(id= "ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_EventsEditor_ctl00_DropDownListEV_EVENT_comboBox_Input")
     WebElement logNoteDetailsLogNoteTab;
-
     //this one has come down from feature file
     public void selectLognoteTypeFromDropDown(String string) throws InterruptedException {
         logNoteDetailsLogNoteTab.click();
@@ -28,8 +27,17 @@ public class newLognotesPage extends Utilities {
 
     @FindBy(id= "ctl00_ctl00_ToolbarEx_SaveAndClose")
     WebElement saveAndCloseButton;
-
     public void clickOnSaveAndCloseButtonOfLogNotes(){
         saveAndCloseButton.click();
+    }
+
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_EventsEditor_ctl00_TextBoxEV_COMMENTS")
+    WebElement commentBox;
+    public void clickAndClearCommentBox(){
+        commentBox.click();
+        commentBox.clear();
+    }
+    public void commentOnLogNoteTab(String string){
+        commentBox.sendKeys(string);
     }
 }

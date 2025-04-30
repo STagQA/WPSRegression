@@ -2,6 +2,7 @@ package conceptmain.pages;
 
 import conceptmain.utilities.Utilities;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -23,8 +24,6 @@ public class GeneralTabPage extends Utilities {
 
 
     public void setWoStatus(String status) throws InterruptedException {
-        String[] chunks=status.split(" ");
-        WOStatusTab.sendKeys(chunks[0]);
         By showMoreTab=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteLoC_comboBox_MoreResultsBox");
         By option=By.xpath("//*[text()='"+status+"']");
         selectByClickingShowMore(option,showMoreTab);
@@ -34,7 +33,8 @@ public class GeneralTabPage extends Utilities {
     WebElement markWoAsCompleteButton;
 
     public void clickOnMarkWOAsCompleteButton(){
-        markWoAsCompleteButton.click();
+        /*markWoAsCompleteButton.click();*/
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click()",markWoAsCompleteButton);
     }
 
     @FindBy(id= "ctl00_ctl00_detailHeaderPlaceHolder_labelPageAdditionalInfo")
@@ -61,6 +61,7 @@ public class GeneralTabPage extends Utilities {
     WebElement assignresourceTab;
 
     public void clickOnAssignResourcesTab(){
+      /*  waitTillElementCLickableBy();*/
         assignresourceTab.click();
     }
 }

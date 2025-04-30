@@ -1,10 +1,10 @@
 Feature: Happy path scenarios
 
   @SC001 @Regression
-  Scenario:To generate /create Non-Billable Work Order under 500.
+  Scenario Outline:To generate /create Non-Billable Work Order under 500.
     Given User lands on MainPage
     When User click on Work Order Management Tab
-    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","CWR - Cushman & Wakefield Reactive","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Non Billable" credentials
+    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","<contractor>","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Non Billable" credentials
     And User click on LognotesTab and check WO status and verify it is "Quote Required"
     And User issue quote of <500 pounds
     And User approve the Quote
@@ -32,12 +32,17 @@ Feature: Happy path scenarios
     And User click on LogNote Tab
     And User click on GeneralTab
     And Verify status as "Status: HISTORY-COMPLETE"
+    Examples:
+      |contractor  |
+      |CWR - Cushman & Wakefield Reactive|
+
+
 
   @SC002 @Regression @CoreNI
-  Scenario:To generate/Create 100%-Billable Work Order
+  Scenario Outline:To generate/Create 100%-Billable Work Order
     Given User lands on MainPage
     When User click on Work Order Management Tab
-    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","CWR - Cushman & Wakefield Reactive","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Billable at 100%" credentials
+    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","<Contractor>","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Billable at 100%" credentials
     And User click on LognotesTab and check WO status and verify it is "Quote Required"
     And User create billable quote requested by "Ravi Somayajula"
     And issue quote with  estimated labour "400" estimated material "400" and estimated time" 05" hours and "00" minutes
@@ -81,6 +86,35 @@ Feature: Happy path scenarios
     And User click on GeneralTab
     And User click on LogNote Tab
     And On Lognote Page user check WO status as "Pre Invoice Audit"
+    Examples:
+      |Contractor  |
+      |CWR - Cushman & Wakefield Reactive|
+      |MFR - MITIE FM Reactive           |
+
+
+  @SC003
+  Scenario Outline: To Add Abortive Charges for a Cancelled Work Order
+    Given User lands on MainPage
+    When User click on Work Order Management Tab
+    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","<Contractor>","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Billable at 100%" credentials
+    And User click on LognotesTab and check WO status and verify it is "Quote Required"
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Cancelled"
+    And User click on save button of General tab
+    And Click On Mark Work Order As Complete
+    And User click on LogNote Tab
+    And User Generate Lognote for "Abortive Charges Required - Aborted Visit"
+    And User make comment as "Engineer visit not Require"
+    And User click on Save and close Button of LognoteTab
+    And User click on GeneralTab
+    And User click on Associate Work Orders Tab
+    And User click on Associated linked Work Order
+    And User click on associated Word Oder Edit button
+    Examples:
+      | Contractor |
+      |CWR - Cushman & Wakefield Reactive|
+
 
   @SC006a
   Scenario: TO Create Compliment WO on Concept
@@ -104,7 +138,24 @@ Feature: Happy path scenarios
     And User click on Assign Resource Tab
     And User assign "TRN0001 - Training" as Resources
     And User click on save and close Button of AssignResourceTab
+    And User click on LogNote Tab
+    And User click on GeneralTab
     And User click on WO Status tab and clear it
     And User select option as "Acknowledged"
     And User click on save button of General tab
     And User click on LognotesTab and check WO status and verify it is "Acknowledged"
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "In Progress"
+    And User click on save button of General tab
+    And User click on LognotesTab and check WO status and verify it is "In Progress"
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Resolved"
+    And User click on save button of General tab
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And Click On Mark Work Order As Complete
+    And User click on LogNote Tab
+    Then Verify status as "Status: HISTORY-COMPLETE"
+

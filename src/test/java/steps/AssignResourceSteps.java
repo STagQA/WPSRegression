@@ -24,7 +24,7 @@ public class AssignResourceSteps {
     }
     @And("User assign {string} as Resources")
     public void userAssignAsResources(String string) throws InterruptedException {
-        ut.waitpageload(1);
+        ut.waitpageload(2);
         rp.clickOnResourceTab();
         rp.selectResource(string);
 
@@ -33,8 +33,10 @@ public class AssignResourceSteps {
     @And("User click on save and close Button of AssignResourceTab")
     public void userClickOnSaveAndCloseButtonOfAssignResourceTab() throws InterruptedException {
         rp.clickOnSaveAndCloseButtonOfResourcesTab();
-        Thread.sleep(500);
+        ut.waitpageload(2);
+        Thread.sleep(5000);
         ut.getallWindoeNames();
         ut.getCurrentWindowName();
+        System.out.println("save and close done");
     }
 }

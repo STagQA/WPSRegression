@@ -5,6 +5,7 @@ import io.cucumber.java.Before;
 import conceptmain.pages.SigninPage;
 import conceptmain.propertyreader.PropertyReader;
 import conceptmain.utilities.Utilities;
+import io.cucumber.java.Scenario;
 
 public class Hooks extends Utilities {
 
@@ -19,8 +20,8 @@ public class Hooks extends Utilities {
 
     }
 
-  /*  @After
-    public void tearDown(){
+    @After
+    public void tearDown(Scenario scenario){
       closebrowser();
-    }*/
+    }
 }

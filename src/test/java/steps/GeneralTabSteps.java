@@ -21,7 +21,7 @@ public class GeneralTabSteps {
     }
     @And("User click on GeneralTab")
     public void userClickOnGeneralTab() throws InterruptedException {
-        Thread.sleep(500);
+        Thread.sleep(5000);
         ut.getallWindoeNames();
         wom.clickOnGeneralTab();
 
@@ -30,7 +30,8 @@ public class GeneralTabSteps {
     }
 
     @And("User click on WO Status tab and clear it")
-    public void userClickOnWOStatusTabAndClearIt() {
+    public void userClickOnWOStatusTabAndClearIt() throws InterruptedException {
+        Thread.sleep(500);
         gp.clearWOStatusTab();
         gp.clickWOStatusTab();
 
@@ -44,7 +45,7 @@ public class GeneralTabSteps {
 
     @Then("Click On Mark Work Order As Complete")
     public void clickOnMarkWorkOrderAsComplete() throws InterruptedException {
-        Thread.sleep(500);
+        Thread.sleep(5000);
         gp.clickOnMarkWOAsCompleteButton();
         System.out.println("wo status completed");
     }
@@ -56,7 +57,8 @@ public class GeneralTabSteps {
     }
 
     @And("User click on save button of General tab")
-    public void userClickOnSaveButtonOfGeneralTab() {
+    public void userClickOnSaveButtonOfGeneralTab() throws InterruptedException {
+        Thread.sleep(500);
         gp.clickOnSaveButton();
     }
 
@@ -67,9 +69,12 @@ public class GeneralTabSteps {
     }
 
     @And("User click on Assign Resource Tab")
-    public void userClickOnAssignResourceTab() {
+    public void userClickOnAssignResourceTab() throws InterruptedException {
+        Thread.sleep(500);
         gp.clickOnAssignResourcesTab();
+        Thread.sleep(500);
         ut.getallWindoeNames();
+        Thread.sleep(500);
         ut.switchDriverToNewWindow("\n" +
                 "\tNew Entity");
     }

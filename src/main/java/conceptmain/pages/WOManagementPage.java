@@ -31,11 +31,9 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(xpath = "//*[text()='Advanced Helpdesk']")
     private WebElement advancedHelpdeskTab;
-
     public void clickOnworkOrderManagementTab() {
         clickonElementsimple(workOrderManagementTab);
     }
-
     public void clickOnAdvancedHelpdeskTab() {
         clickonElementsimple(advancedHelpdeskTab);
 
@@ -118,6 +116,7 @@ public class WOManagementPage extends Utilities {
                     waitpageload(5);
                     driver.switchTo().window(windowHandle);
                     driver.manage().window().maximize();
+                   /* ((JavascriptExecutor) driver).executeScript("document.body.style.zoom='90%';");*/
                     clickAndClearTab(problemTypeTab);
                     By selectProblemFromOption=By.xpath("//*[contains(text(),'"+problemTypeOption+"')]");
                     selectByClickingShowMore(selectProblemFromOption,WOshowMoreID);
@@ -128,6 +127,9 @@ public class WOManagementPage extends Utilities {
                     clickAndClearTab(buildingTab);
                     By selectBuildingFromOption=By.xpath("//*[contains(text(),'"+buildingTypeOptions+"')]");
                     selectByClickingShowMore(selectBuildingFromOption,WOshowMoreID);
+                   /* ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", sourceTab);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click()",sourceTab);
+                     sourceTab.clear();*/
                     clickAndClearTab(sourceTab);
                     By selectSourceFromOption=By.xpath("//*[contains(text(),'" +sourceTypeOptions+"')]");
                     selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
@@ -182,8 +184,6 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(id = "ctl00_ctl00_detailHeaderPlaceHolder_labelDisplayText")
     WebElement WOName;
-
-
     public String returnWOName(){
         String name=WOName.getDomAttribute("value");
         return name;
@@ -191,23 +191,17 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(id = "Fsi.Concept.Tasks.Entities.F_TASKS.Common.Events")
     WebElement logNotesTab;
-
     public void clickonlogNotesTab(){
+        waitTillElementisVisibleorclickable(logNotesTab);
         logNotesTab.click();
     }
 
 
     @FindBy(id= "Fsi.Concept.Tasks.Entities.F_TASKS.Common.IssuedQuotes")
     WebElement issuedQuotesTab;
-
     public void clickonIssuedQuotes(){
         issuedQuotesTab.click();
     }
-
-
-
-
-
     public void driverswitchToQuotePage(){
         Set<String> allpages=driver.getWindowHandles();
         System.out.println(allpages);
@@ -225,7 +219,6 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.Edit")
     WebElement generalTab;
-
     public void clickOnGeneralTab(){
         System.out.println(driver.getTitle());
         waitTillElementisVisibleorclickable(generalTab);
@@ -234,15 +227,22 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(id = "Fsi.Concept.Documents.Entities.DocumentAssignment.Common.ViewItems")
     WebElement documentsTab;
-
     public void clickOnDocumentsTab(){
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);",documentsTab);
         documentsTab.click();
     }
+
     @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.Financial")
     WebElement financialsTab;
-
     public void clickOnFInancialsTab(){
         financialsTab.click();
+    }
+
+    @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.AssociateTasks")
+    WebElement associateWorkOrders;
+    By associateWorkOrdersBy=By.id("Fsi.Concept.Tasks.Entities.F_TASKS.Common.AssociateTasks");
+    public void clickOnAssociateWorkOrdersTab(){
+        waitTillElementCLickableBy(associateWorkOrdersBy);
+        associateWorkOrders.click();
     }
 }
