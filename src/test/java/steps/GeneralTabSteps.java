@@ -6,6 +6,9 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class GeneralTabSteps {
     public static final Logger log;
@@ -45,9 +48,14 @@ public class GeneralTabSteps {
 
     @Then("Click On Mark Work Order As Complete")
     public void clickOnMarkWorkOrderAsComplete() throws InterruptedException {
-        Thread.sleep(5000);
+        ut.waitTillProcessingIsGone();
         gp.clickOnMarkWOAsCompleteButton();
         System.out.println("wo status completed");
+        ut.waitTillProcessingIsGone();
+        ut.waitpageload(2);
+        System.out.println("wait complete");
+        ut.waitTillProcessingIsGone();
+        Thread.sleep(500);
     }
 
     @And("Verify status as {string}")
@@ -58,24 +66,26 @@ public class GeneralTabSteps {
 
     @And("User click on save button of General tab")
     public void userClickOnSaveButtonOfGeneralTab() throws InterruptedException {
+        ut.waitTillProcessingIsGone();
         Thread.sleep(500);
         gp.clickOnSaveButton();
+        ut.waitTillProcessingIsGone();
     }
 
-    @And("User click on AssignTab")
-    public void userClickOnAssignTab() {
-        gp.clickOnAssignTab();
 
-    }
+    @And("User checkValidation message appears")
+    public void userCheckValidationMessageAppears() {
+        if(gp.popUpMessageAppear()){
+            System.out.println("pop up appear");
+            log.info("pop up appear");
+            wom.clickonlogNotesTab();
+            wom.clickOnGeneralTab();
 
-    @And("User click on Assign Resource Tab")
-    public void userClickOnAssignResourceTab() throws InterruptedException {
-        Thread.sleep(500);
-        gp.clickOnAssignResourcesTab();
-        Thread.sleep(500);
-        ut.getallWindoeNames();
-        Thread.sleep(500);
-        ut.switchDriverToNewWindow("\n" +
-                "\tNew Entity");
+        }else{
+            System.out.println("Pop up does not appear");
+            log.info("Wo complete pop up does not appear");
+        }
+
+
     }
 }

@@ -12,7 +12,7 @@ import org.junit.runner.RunWith;
          glue= "steps"
         ,plugin = {"pretty",
         "html:target/cucumber-report/cucumber.html"}
-         /*,tags = "@SC003"*/
+         ,tags = "@Regression"
 
 )
 public class TestRunner {

@@ -3,9 +3,14 @@ package conceptmain.pages;
 import conceptmain.utilities.Utilities;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class GeneralTabPage extends Utilities {
     public GeneralTabPage() {
@@ -17,13 +22,11 @@ public class GeneralTabPage extends Utilities {
     public void clearWOStatusTab(){
         WOStatusTab.clear();
     }
-
     public void clickWOStatusTab(){
         WOStatusTab.click();
     }
-
-
     public void setWoStatus(String status) throws InterruptedException {
+        sendFirstTwoChar(WOstatus,status);
         By showMoreTab=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteLoC_comboBox_MoreResultsBox");
         By option=By.xpath("//*[text()='"+status+"']");
         selectByClickingShowMore(option,showMoreTab);
@@ -31,37 +34,59 @@ public class GeneralTabPage extends Utilities {
 
     @FindBy(xpath = "//*[@id='ctl00_ctl00_ToolbarEx']/div[1]/div[9]/div/div/div[1]/a/span")
     WebElement markWoAsCompleteButton;
+    public void clickOnMarkWOAsCompleteButton() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
+        markWoAsCompleteButton.click();
+        /* ((JavascriptExecutor) driver).executeScript("arguments[0].click()",markWoAsCompleteButton);*/
+        try {
+            WebElement validationMessageOkButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("ctl00_ctl00_ctl47_ctl01")));
+            if (validationMessageOkButton.isDisplayed()) {
+                validationMessageOkButton.click();
 
-    public void clickOnMarkWOAsCompleteButton(){
-        /*markWoAsCompleteButton.click();*/
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click()",markWoAsCompleteButton);
+            }
+        } catch (TimeoutException e) {
+            System.out.println("validation did not appear");
+        }
+    }
+
+    public boolean popUpMessageAppear(){
+        boolean messageAppear=false;
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
+        try {
+            WebElement validationMessageOkButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("ctl00_ctl00_ctl47_ctl01")));
+            if (validationMessageOkButton.isDisplayed()) {
+                validationMessageOkButton.click();
+               return true;
+            }
+        } catch (TimeoutException e) {
+            System.out.println("validation did not appear");
+        }
+        return false;
     }
 
     @FindBy(id= "ctl00_ctl00_detailHeaderPlaceHolder_labelPageAdditionalInfo")
     WebElement WOstatus;
-
     public String fetchWOStatus(){
         return fetchText(WOstatus);
     }
 
     @FindBy(id="ctl00_ctl00_ToolbarEx_Save")
     WebElement saveButton;
-
     public void clickOnSaveButton(){
         saveButton.click();
     }
+
     @FindBy(id="ctl00_ctl00_ToolbarEx_AssignResource")
     WebElement assignTab;
-
     public void clickOnAssignTab(){
         assignTab.click();
     }
 
-    @FindBy(xpath = "//*[text()='Assign Resource']")
-    WebElement assignresourceTab;
-
+    By assignresourceTab=By.xpath("//*[text()='Assign Resource']");
     public void clickOnAssignResourcesTab(){
-      /*  waitTillElementCLickableBy();*/
-        assignresourceTab.click();
+        waitTillElementCLickableByAndClick(assignresourceTab);
     }
+
+
+
 }

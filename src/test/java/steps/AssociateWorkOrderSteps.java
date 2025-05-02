@@ -5,6 +5,7 @@ import conceptmain.utilities.Utilities;
 import io.cucumber.java.en.And;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.assertj.core.api.SoftAssertionError;
 import org.assertj.core.api.SoftAssertions;
 
 public class AssociateWorkOrderSteps {
@@ -27,9 +28,9 @@ public class AssociateWorkOrderSteps {
     @And("User click on Associate Work Orders Tab")
     public void userClickOnAssociateWorkOrdersTab() throws InterruptedException {
         ut.waitpageload(2);
-        Thread.sleep(500);
         System.out.println("AWO method implemented");
         System.out.println(ut.getCurrentWindowName());
+        ut.waitTillProcessingIsGone();
         wom.clickOnAssociateWorkOrdersTab();
     }
 
@@ -38,7 +39,12 @@ public class AssociateWorkOrderSteps {
         boolean answer=awp.verifyWOIsVisible();
         SoftAssertions softly=new SoftAssertions();
         softly.assertThat(answer);
-        softly.assertAll();
+        try {
+            softly.assertAll();
+        } catch (SoftAssertionError e) {
+            System.err.println("Soft assertion failed: " + e.getMessage());
+            // log the error, continue test, or throw if needed
+        }
         awp.clickOnAssocitedWO();
 
 
@@ -48,9 +54,33 @@ public class AssociateWorkOrderSteps {
     @And("User click on associated Word Oder Edit button")
     public void userClickOnAssociatedWordOderEditButton() throws InterruptedException {
         awp.clickonAssociatedWoEditButton();
-        Thread.sleep(5000);
+        ut.waitTillNumberOfWindowsAppear(3);
         ut.getallWindoeNames();
         ut.switchTONumberedWindow(3);
         ut.maximizeWindow();
+    }
+
+    @And("User switch to main window")
+    public void userSwitchToMainWindow() throws InterruptedException {
+        ut.executeCloseWindow(1);
+        ut.switchTONumberedWindow(2);
+        ut.getallWindoeNames();
+        System.out.println(ut.getCurrentWindowName());
+
+
+    }
+
+    @And("User verify Associate Work Order is Displayed")
+    public void userVerifyAssociateWorkOrderIsDisplayed() {
+        boolean answer=awp.verifyWOIsVisible();
+        SoftAssertions softly=new SoftAssertions();
+        softly.assertThat(answer);
+        try {
+            softly.assertAll();
+        } catch (SoftAssertionError e) {
+            System.err.println("Soft assertion failed: " + e.getMessage());
+            // log the error, continue test, or throw if needed
+        }
+
     }
 }

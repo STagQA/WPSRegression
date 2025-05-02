@@ -5,6 +5,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.CacheLookup;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -13,6 +14,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.Duration;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -112,31 +114,39 @@ public class WOManagementPage extends Utilities {
             System.out.println(allWindows);
             for (String windowHandle : allWindows) {
                 if (!windowHandle.equals(main)) {
-                    Thread.sleep(5000);
+                   /* Thread.sleep(5000);*/
                     waitpageload(5);
                     driver.switchTo().window(windowHandle);
                     driver.manage().window().maximize();
                    /* ((JavascriptExecutor) driver).executeScript("document.body.style.zoom='90%';");*/
                     clickAndClearTab(problemTypeTab);
+                   /* sendFirstTwoChar(problemTypeTab,problemTypeOption);*/
                     By selectProblemFromOption=By.xpath("//*[contains(text(),'"+problemTypeOption+"')]");
                     selectByClickingShowMore(selectProblemFromOption,WOshowMoreID);
                     problemTypeTab.sendKeys(Keys.ENTER);
                     clickAndClearTab(contractTab);
+                    /*sendFirstTwoChar(contractTab,contractTypeOptions);*/
                     By selectContractFromOption=By.xpath("//*[contains(text(),'"+contractTypeOptions+"')]");
                     selectByClickingShowMore(selectContractFromOption,WOshowMoreID);
                     clickAndClearTab(buildingTab);
+                    /*sendFirstTwoChar(buildingTab,buildingTypeOptions);*/
                     By selectBuildingFromOption=By.xpath("//*[contains(text(),'"+buildingTypeOptions+"')]");
                     selectByClickingShowMore(selectBuildingFromOption,WOshowMoreID);
                    /* ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", sourceTab);
                     ((JavascriptExecutor) driver).executeScript("arguments[0].click()",sourceTab);
                      sourceTab.clear();*/
                     clickAndClearTab(sourceTab);
+                   /* sendFirstTwoChar(sourceTab,sourceTypeOptions);*/
                     By selectSourceFromOption=By.xpath("//*[contains(text(),'" +sourceTypeOptions+"')]");
                     selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
                     clickAndClearTab(locationTab);
-                    WebElement  selectLocationFromOption= driver.findElement(By.xpath("//*[contains(text(),'" +locationTypeOptions+ "')]"));
-                   /* selectByClickingShowMore(selectLocationFromOption,WOshowMoreID);*/
-                    clickUsingJavaScript(selectLocationFromOption);
+                    //new
+                    By selectLocationFromOption=By.xpath("//*[contains(text(),'" +locationTypeOptions+"')]");
+                    selectByClickingShowMore(selectLocationFromOption,WOshowMoreID);
+                    //end
+                    /*WebElement  selectLocationFromOption= driver.findElement(By.xpath("//*[contains(text(),'" +locationTypeOptions+ "')]"));
+                   *//* selectByClickingShowMore(selectLocationFromOption,WOshowMoreID);*//*
+                    clickUsingJavaScript(selectLocationFromOption);*/
                     Thread.sleep(500);
                     Select select = new Select(serviceTypeTab);
                     select.selectByVisibleText(servType);
@@ -189,11 +199,11 @@ public class WOManagementPage extends Utilities {
         return name;
     }
 
-    @FindBy(id = "Fsi.Concept.Tasks.Entities.F_TASKS.Common.Events")
-    WebElement logNotesTab;
+   /* @FindBy(id = "Fsi.Concept.Tasks.Entities.F_TASKS.Common.Events")
+    WebElement logNotesTab;*/
+    By lognoteTab=By.id("Fsi.Concept.Tasks.Entities.F_TASKS.Common.Events");
     public void clickonlogNotesTab(){
-        waitTillElementisVisibleorclickable(logNotesTab);
-        logNotesTab.click();
+        waitTillElementCLickableByAndClick(lognoteTab);
     }
 
 
@@ -217,12 +227,15 @@ public class WOManagementPage extends Utilities {
     }
 
 
-    @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.Edit")
-    WebElement generalTab;
+   /* @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.Edit")
+    WebElement generalTab;*/
+    By generalTab=By.id("Fsi.Concept.Tasks.Entities.F_TASKS.Common.Edit");
     public void clickOnGeneralTab(){
+
         System.out.println(driver.getTitle());
-        waitTillElementisVisibleorclickable(generalTab);
-        generalTab.click();
+        waitTillElementCLickableByAndClick(generalTab);
+      /*  waitTillElementisVisibleorclickable(generalTab);
+        generalTab.click();*/
     }
 
     @FindBy(id = "Fsi.Concept.Documents.Entities.DocumentAssignment.Common.ViewItems")
@@ -238,11 +251,10 @@ public class WOManagementPage extends Utilities {
         financialsTab.click();
     }
 
-    @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.AssociateTasks")
-    WebElement associateWorkOrders;
+  /*  @FindBy(id="Fsi.Concept.Tasks.Entities.F_TASKS.Common.AssociateTasks")
+    WebElement associateWorkOrders;*/
     By associateWorkOrdersBy=By.id("Fsi.Concept.Tasks.Entities.F_TASKS.Common.AssociateTasks");
     public void clickOnAssociateWorkOrdersTab(){
-        waitTillElementCLickableBy(associateWorkOrdersBy);
-        associateWorkOrders.click();
+        waitTillElementCLickableByAndClick(associateWorkOrdersBy);
     }
 }

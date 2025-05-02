@@ -1,6 +1,7 @@
+
 Feature: Happy path scenarios
 
-  @SC001 @Regression
+  @SC001 @Regression @CoreNI
   Scenario Outline:To generate /create Non-Billable Work Order under 500.
     Given User lands on MainPage
     When User click on Work Order Management Tab
@@ -28,7 +29,9 @@ Feature: Happy path scenarios
     #And User click on GeneralTab
     And User click on WO Status tab and clear it
     And User select option as "Work Order Complete"
+    And User click on save button of General tab
     Then Click On Mark Work Order As Complete
+    And User checkValidation message appears
     And User click on LogNote Tab
     And User click on GeneralTab
     And Verify status as "Status: HISTORY-COMPLETE"
@@ -36,6 +39,40 @@ Feature: Happy path scenarios
       |contractor  |
       |CWR - Cushman & Wakefield Reactive|
 
+  @SC007 @Regression @CoreI
+   Scenario Outline:To generate /create Non-Billable Work Order under 500 for CoreI.
+    Given User lands on MainPage
+    When User click on Work Order Management Tab
+    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","<contractor>","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Non Billable" credentials
+    And User click on LognotesTab and check WO status and verify it is "Quote Required"
+    And User create billable quote requested by "Ravi Somayajula"
+    And issue quote with  estimated labour "100" estimated material "100" and estimated time" 05" hours and "00" minutes
+    And User issue the Quote
+    And User approve the Quote
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Work In Progress"
+    And User click on save button of General tab
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Work Complete on Site"
+    And User click on save button of General tab
+    And User click on Documents Tab
+    And User fill WO details as "Air Con | HS- Air Con Fault - Repair - " class as "Completion Certificates" and Sub class as "Completion Certificates"
+    And Select reposiratory as "Mitie"
+    And User Upload document
+    And User click on Save and close Button of DocumentTab
+    And User click on GeneralTab
+    And Click On Mark Work Order As Complete
+    And User checkValidation message appears
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And Verify status as "Status: HISTORY-COMPLETE"
+    Examples:
+      | contractor |
+      |MFR - MITIE FM Reactive|
 
 
   @SC002 @Regression @CoreNI
@@ -89,10 +126,10 @@ Feature: Happy path scenarios
     Examples:
       |Contractor  |
       |CWR - Cushman & Wakefield Reactive|
-      |MFR - MITIE FM Reactive           |
 
 
-  @SC003
+
+  @SC003 @Regression
   Scenario Outline: To Add Abortive Charges for a Cancelled Work Order
     Given User lands on MainPage
     When User click on Work Order Management Tab
@@ -102,7 +139,8 @@ Feature: Happy path scenarios
     And User click on WO Status tab and clear it
     And User select option as "Cancelled"
     And User click on save button of General tab
-    And Click On Mark Work Order As Complete
+    And User click on LogNote Tab
+    And User click on GeneralTab
     And User click on LogNote Tab
     And User Generate Lognote for "Abortive Charges Required - Aborted Visit"
     And User make comment as "Engineer visit not Require"
@@ -111,12 +149,17 @@ Feature: Happy path scenarios
     And User click on Associate Work Orders Tab
     And User click on Associated linked Work Order
     And User click on associated Word Oder Edit button
+    And On Lognote Page user check WO status as "Abortive Costs Required"
+    And User switch to main window
+    And User click on GeneralTab
+    And User click on Associate Work Orders Tab
+    And User verify Associate Work Order is Displayed
     Examples:
       | Contractor |
       |CWR - Cushman & Wakefield Reactive|
 
-
-  @SC006a
+  #One random pop up does appear #Vulnerable
+  @SC006a @Regression
   Scenario: TO Create Compliment WO on Concept
     Given User lands on MainPage
     When User click on Work Order Management Tab
@@ -124,10 +167,13 @@ Feature: Happy path scenarios
     And User click on LogNote Tab
     And User click on GeneralTab
     Then Click On Mark Work Order As Complete
+    And User checkValidation message appears
+    And User click on LogNote Tab
+    And User click on GeneralTab
     And User click on LogNote Tab
     Then User verify status as "Status: HISTORY-COMPLETE" from top right Status tab
 
-  @SC006 @Temp
+  @SC006 @Regression
   Scenario: To create Complain Wo on Concept
     Given User lands on MainPage
     When User click on Work Order Management Tab
@@ -156,6 +202,7 @@ Feature: Happy path scenarios
     And User click on LogNote Tab
     And User click on GeneralTab
     And Click On Mark Work Order As Complete
+    And User checkValidation message appears
     And User click on LogNote Tab
     Then Verify status as "Status: HISTORY-COMPLETE"
 

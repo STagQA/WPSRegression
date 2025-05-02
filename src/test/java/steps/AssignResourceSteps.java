@@ -22,6 +22,23 @@ public class AssignResourceSteps {
     static {
         log = LogManager.getLogger(AssignResourceSteps.class);
     }
+    @And("User click on AssignTab")
+    public void userClickOnAssignTab() {
+        gp.clickOnAssignTab();
+
+    }
+
+    @And("User click on Assign Resource Tab")
+    public void userClickOnAssignResourceTab() throws InterruptedException {
+      /*  Thread.sleep(500);*/
+        gp.clickOnAssignResourcesTab();
+     /*   Thread.sleep(500);*/
+        ut.getallWindoeNames();
+       /* Thread.sleep(500);*/
+        ut.waitTillNumberOfWindowsAppear(3);
+        ut.switchDriverToNewWindow("\n" +
+                "\tNew Entity");
+    }
     @And("User assign {string} as Resources")
     public void userAssignAsResources(String string) throws InterruptedException {
         ut.waitpageload(2);
@@ -34,9 +51,12 @@ public class AssignResourceSteps {
     public void userClickOnSaveAndCloseButtonOfAssignResourceTab() throws InterruptedException {
         rp.clickOnSaveAndCloseButtonOfResourcesTab();
         ut.waitpageload(2);
-        Thread.sleep(5000);
+        ut.waitTillProcessingIsGone();
+        /*Thread.sleep(5000);*/
         ut.getallWindoeNames();
         ut.getCurrentWindowName();
         System.out.println("save and close done");
+        ut.waitpageload(3);
+       /* Thread.sleep(500);*/
     }
 }

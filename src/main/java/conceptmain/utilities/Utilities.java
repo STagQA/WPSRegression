@@ -42,17 +42,37 @@ public class Utilities extends ManageDriver {
         wait.until(ExpectedConditions.visibilityOf(element));
         wait.until(ExpectedConditions.elementToBeClickable(element));
     }
-
-    public void waitTillElementCLickableBy(By by){
+ //New
+    public void waitTillElementCLickableByAndClick(By by){
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.elementToBeClickable(by));
+        WebElement element=wait.until(ExpectedConditions.elementToBeClickable(by));
+        element.click();
     }
+
+    //new
+    public void waitTillProcessingIsGone(){
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        List<WebElement> spinner = driver.findElements(By.xpath("//*[text()='Processing']"));
+        if(!spinner.isEmpty() && spinner.get(0).isDisplayed()){
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//*[text()='Processing']")));
+        }
+    }
+  //new
+    public void sendFirstTwoChar(WebElement element,String string){
+        if(string == null || string.length()<2){
+            throw new IllegalArgumentException("Input must have atleast 2 characters");
+        }
+        String firstTwoChar=string.substring(0,2);
+        element.sendKeys(firstTwoChar);
+    }
+    //new
 
     public void clickAndClearTab(WebElement element){
         waitTillElementisVisibleorclickable(element);
         element.click();
         element.clear();
     }
+    //new
     public void selectByClickingShowMore(By option, By showmoreTab) throws InterruptedException {
         int max=20;
         int clicks=0;
@@ -64,13 +84,25 @@ public class Utilities extends ManageDriver {
                 waitTillElementisVisibleorclickable(matchOptions.get(0));
                 ((JavascriptExecutor) driver).executeScript("arguments[0].click();",matchOptions.get(0));
                /* matchOptions.get(0).click();*/
-                Thread.sleep(500);
+                /*Thread.sleep(500);*/
                 log.info("if implemented"+matchOptions.get(0));
                 break;
             } else {
-                WebElement showMore= driver.findElement(showmoreTab);
-                showMore.click();
-                clicks++;
+                List<WebElement> showMoreElements= driver.findElements(showmoreTab);
+                if(!showMoreElements.isEmpty()){
+                    WebElement showMore=showMoreElements.get(0);
+                    if(showMore.isDisplayed() && showMore.isEnabled()){
+                        showMore.click();
+                        clicks++;
+                    }else{
+                        System.out.println("showmore is disabled");
+                        break;
+                    }
+                }else{
+                    System.out.println("showmore not present");
+                    break;
+                }
+
             }
         }
     }
@@ -94,6 +126,12 @@ public class Utilities extends ManageDriver {
             System.out.println(driver.switchTo().window(win).getTitle());
         }
     }
+    //new
+    public void waitTillNumberOfWindowsAppear(int total){
+        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
+        wait.until(driver->driver.getWindowHandles().size()==total);
+        System.out.println("windows Open = "+total);
+    }
     public void switchTONumberedWindow(int position) throws InterruptedException {
         Set<String> allWindows=driver.getWindowHandles();
         List<String> handleList=new ArrayList<>(allWindows);
@@ -114,7 +152,7 @@ public class Utilities extends ManageDriver {
         Actions action=new Actions(driver);
         action.moveToElement(element).doubleClick().perform();
     }
-
+ //for new entity lognotes,quotes
     public void switchDriverToNewWindow(String string){
         Set<String> allpages=driver.getWindowHandles();
         System.out.println(allpages);
@@ -135,6 +173,8 @@ public class Utilities extends ManageDriver {
     public void maximizeWindow(){
         driver.manage().window().maximize();
     }
+    public void clickOnBy(By by){
 
+    }
 
 }

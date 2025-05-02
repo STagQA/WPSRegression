@@ -22,6 +22,7 @@ public class DocumnetsSteps {
     }
     @And("User click on Documents Tab")
     public void userClickOnDocumentsTab() {
+        ut.waitTillProcessingIsGone();
         wom.clickOnDocumentsTab();
 
     }
