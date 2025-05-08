@@ -2,20 +2,15 @@ package conceptmain.pages;
 
 import conceptmain.utilities.Utilities;
 import org.openqa.selenium.*;
-import org.openqa.selenium.support.CacheLookup;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.Duration;
-import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import static conceptmain.pages.WOManagementPage.WOContext.getSavedWOurl;
@@ -70,6 +65,13 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(id = "ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteProblem_comboBox_Input")
     WebElement problemTypeTab;
+    public void fillProblemType(String problemTypeOption) throws InterruptedException {
+        clickAndClearTab(problemTypeTab);
+        By WOshowMoreID=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteProblem_comboBox_MoreResultsBox");
+        By selectProblemFromOption=By.xpath("//*[contains(text(),'"+problemTypeOption+"')]");
+        selectByClickingShowMore(selectProblemFromOption,WOshowMoreID);
+
+    }
 
 
     @FindBy(id = "ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteContract_comboBox_Input")
@@ -86,11 +88,29 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_autoCompleteCallerSource_comboBox_Input")
     WebElement sourceTab;
+    public void fillSourceType(String sourceTypeOptions) throws InterruptedException {
+        clickAndClearTab(sourceTab);
+        By selectSourceFromOption=By.xpath("//li[text()='"+sourceTypeOptions+"']");
+        By WOshowMoreID=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteProblem_comboBox_MoreResultsBox");
+        selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
+    }
 
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteDiscipline_comboBox_Input")
+    WebElement disciplineTab;
+    public void fillDisciplineTab(String disciplineOption) throws InterruptedException {
+        disciplineTab.click();
+        disciplineTab.sendKeys(Keys.BACK_SPACE);
+        By selectSourceFromOption=By.xpath("//li[text()='"+disciplineOption+"']");
+        By WOshowMoreID=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteProblem_comboBox_MoreResultsBox");
+        selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
+
+    }
 
     @FindBy(css = "#ctl00_ctl00_ToolbarEx > div > div:nth-child(1) > div > div > div.x-button.x-button-main > a > span")
     WebElement saveWOButton;
-
+    public void clickonsavebutton(){
+        saveWOButton.click();
+    }
 
     @FindBy(xpath = "//*[@id='ctl00_ctl00_ctl31_container']")
     WebElement duplicateWoDialogueBox;
@@ -121,27 +141,27 @@ public class WOManagementPage extends Utilities {
                    /* ((JavascriptExecutor) driver).executeScript("document.body.style.zoom='90%';");*/
                     clickAndClearTab(problemTypeTab);
                    /* sendFirstTwoChar(problemTypeTab,problemTypeOption);*/
-                    By selectProblemFromOption=By.xpath("//*[contains(text(),'"+problemTypeOption+"')]");
+                    By selectProblemFromOption=By.xpath("//li[text()='"+problemTypeOption+"']");
                     selectByClickingShowMore(selectProblemFromOption,WOshowMoreID);
                     problemTypeTab.sendKeys(Keys.ENTER);
                     clickAndClearTab(contractTab);
                     /*sendFirstTwoChar(contractTab,contractTypeOptions);*/
-                    By selectContractFromOption=By.xpath("//*[contains(text(),'"+contractTypeOptions+"')]");
+                    By selectContractFromOption=By.xpath("//li[text()='"+contractTypeOptions+"']");
                     selectByClickingShowMore(selectContractFromOption,WOshowMoreID);
                     clickAndClearTab(buildingTab);
                     /*sendFirstTwoChar(buildingTab,buildingTypeOptions);*/
-                    By selectBuildingFromOption=By.xpath("//*[contains(text(),'"+buildingTypeOptions+"')]");
+                    By selectBuildingFromOption=By.xpath("//li[text()='"+buildingTypeOptions+"']");
                     selectByClickingShowMore(selectBuildingFromOption,WOshowMoreID);
                    /* ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", sourceTab);
                     ((JavascriptExecutor) driver).executeScript("arguments[0].click()",sourceTab);
                      sourceTab.clear();*/
                     clickAndClearTab(sourceTab);
                    /* sendFirstTwoChar(sourceTab,sourceTypeOptions);*/
-                    By selectSourceFromOption=By.xpath("//*[contains(text(),'" +sourceTypeOptions+"')]");
+                    By selectSourceFromOption=By.xpath("//li[text()='"+sourceTypeOptions+"']");
                     selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
                     clickAndClearTab(locationTab);
                     //new
-                    By selectLocationFromOption=By.xpath("//*[contains(text(),'" +locationTypeOptions+"')]");
+                    By selectLocationFromOption=By.xpath("//li[text()='"+locationTypeOptions+"']");
                     selectByClickingShowMore(selectLocationFromOption,WOshowMoreID);
                     //end
                     /*WebElement  selectLocationFromOption= driver.findElement(By.xpath("//*[contains(text(),'" +locationTypeOptions+ "')]"));
@@ -256,5 +276,22 @@ public class WOManagementPage extends Utilities {
     By associateWorkOrdersBy=By.id("Fsi.Concept.Tasks.Entities.F_TASKS.Common.AssociateTasks");
     public void clickOnAssociateWorkOrdersTab(){
         waitTillElementCLickableByAndClick(associateWorkOrdersBy);
+    }
+    public void checkOnDuplicateWorkOrder() throws InterruptedException {
+        System.out.println("check duplicate executed");
+        waitpageload(5);
+        try {
+            waitTillElementisVisibleorclickable(duplicateWoDialogueBox);
+            boolean duplicateWOBox = duplicateWoDialogueBox.isDisplayed();
+            if (duplicateWOBox) {
+                saveDuplicateWOButton.click();
+                /*clickUsingJavaScript(saveDuplicateWOButton);*/
+                System.out.println("Duplicate Wo created");
+            }
+        } catch (NoSuchElementException e) {
+            System.out.println("Duplicate WO has not been created");
+        }catch (TimeoutException e){
+            System.out.println("Timeout while finding element");
+        }
     }
 }

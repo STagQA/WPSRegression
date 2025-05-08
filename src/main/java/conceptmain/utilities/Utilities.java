@@ -173,8 +173,6 @@ public class Utilities extends ManageDriver {
     public void maximizeWindow(){
         driver.manage().window().maximize();
     }
-    public void clickOnBy(By by){
 
-    }
 
 }

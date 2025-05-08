@@ -83,4 +83,44 @@ public class AssociateWorkOrderSteps {
         }
 
     }
+
+    @And("User click on Link New Work Order Tab")
+    public void userClickOnLinkNewWorkOrderTab() {
+      awp.clickOnLinkNewWorkOrderButton();
+    }
+
+    @And("User create new Log off Work Order")
+    public void userCreateNewLogOffWorkOrder() throws InterruptedException {
+        ut.switchDriverToNewWindow("New Entity");
+        ut.waitpageload(5);
+        ut.maximizeWindow();
+    }
+
+    @And("User put problem type as {string}")
+    public void userPutProblemTypeAs(String problemTypeOption) throws InterruptedException {
+        wom.fillProblemType(problemTypeOption);
+    }
+
+    @And("User put source as {string}")
+    public void userPutSourceAs(String sourceTypeOption) throws InterruptedException {
+        wom.fillSourceType(sourceTypeOption);
+    }
+
+    @And("User put discipline as {string}")
+    public void userPutDisciplineAs(String disciplineOption) throws InterruptedException {
+        wom.fillDisciplineTab(disciplineOption);
+    }
+
+    @And("User click on save button of Work Order Creation page")
+    public void userClickOnSaveButtonOfWorkOrderCreationPage() throws InterruptedException {
+        wom.clickonsavebutton();
+       /* Thread.sleep(5000);*/
+        wom.checkOnDuplicateWorkOrder();
+    }
+
+
+    @And("User click on selected associated Work Order")
+    public void userClickOnSelectedAssociatedWorkOrder() {
+        awp.clickOnAssocitedWO();
+    }
 }

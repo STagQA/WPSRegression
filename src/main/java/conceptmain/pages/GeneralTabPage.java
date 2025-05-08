@@ -87,6 +87,4 @@ public class GeneralTabPage extends Utilities {
         waitTillElementCLickableByAndClick(assignresourceTab);
     }
 
-
-
 }

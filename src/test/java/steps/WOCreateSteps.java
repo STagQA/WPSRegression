@@ -28,8 +28,11 @@ public class WOCreateSteps {
         //System.out.println(name);
     }
 
-
-
-
-
+    @And("User comeback on main Work Order page")
+    public void userComebackOnMainWorkOrderPage() throws InterruptedException {
+        ut.executeCloseWindow(1);
+        ut.switchTONumberedWindow(2);
+        ut.waitpageload(5);
+        Thread.sleep(500);
+    }
 }

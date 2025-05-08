@@ -25,4 +25,10 @@ public class AssociateWorkOrdersPage extends Utilities {
         associatedWOEditButton.click();
     }
 
+    @FindBy(id="ctl00_ctl00_ToolbarEx_AssociateNewWorkOrdersKey")
+    WebElement linkNewWorkOrderButton;
+    public void clickOnLinkNewWorkOrderButton(){
+        linkNewWorkOrderButton.click();
+    }
+
 }

@@ -5,7 +5,7 @@ Feature: Happy path scenarios
   Scenario Outline:To generate /create Non-Billable Work Order under 500.
     Given User lands on MainPage
     When User click on Work Order Management Tab
-    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","<contractor>","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Non Billable" credentials
+    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","<contractor>","620011 - Stratford Jubilee House","3 - 3rd Floor - 620011-426","Email - Other","Non Billable" credentials
     And User click on LognotesTab and check WO status and verify it is "Quote Required"
     And User issue quote of <500 pounds
     And User approve the Quote
@@ -23,10 +23,10 @@ Feature: Happy path scenarios
     And User Upload document
     And User click on Save and close Button of DocumentTab
     And User click on GeneralTab
-    #And User click on Financials Tab
-    #And User fills Actual Stock as "100" and Actual labour as "100"
-    #And User Click on Financial Save Button
-    #And User click on GeneralTab
+    And User click on Financials Tab
+    And User fills Actual Stock as "100" and Actual labour as "100"
+    And User Click on Financial Save Button
+    And User click on GeneralTab
     And User click on WO Status tab and clear it
     And User select option as "Work Order Complete"
     And User click on save button of General tab
@@ -154,6 +154,7 @@ Feature: Happy path scenarios
     And User click on GeneralTab
     And User click on Associate Work Orders Tab
     And User verify Associate Work Order is Displayed
+    And User click on selected associated Work Order
     Examples:
       | Contractor |
       |CWR - Cushman & Wakefield Reactive|
@@ -206,3 +207,69 @@ Feature: Happy path scenarios
     And User click on LogNote Tab
     Then Verify status as "Status: HISTORY-COMPLETE"
 
+  @SC005 @Regression
+  Scenario Outline: To create CallOff Work Order and send that Order to Pre invoice Audit
+    Given User lands on MainPage
+    When User click on Work Order Management Tab
+    And User click on AdvancedHelpDesk and create new WO with "Air Con | HS- Air Con Fault - Repair - ","<Contractor>","000000 - Whole Estate","- Whole Estate - 000000-000","Email - Other","Billable at 100%" credentials
+    And User click on LognotesTab and check WO status and verify it is "Quote Required"
+    And User click on GeneralTab
+    And User click on Associate Work Orders Tab
+    And User click on Link New Work Order Tab
+    And User create new Log off Work Order
+    And User put problem type as "Air Con | HS- Air Con Fault - Repair -"
+    And User put source as "Email - Other"
+    And User put discipline as "Call Off Interim Inv"
+    And User click on save button of Work Order Creation page
+    And User click on LognotesTab and check WO status and verify it is "Quote Required"
+    And User create billable quote requested by "Ravi Somayajula"
+    And issue quote with  estimated labour "400" estimated material "400" and estimated time" 05" hours and "00" minutes
+    And User issue the Quote
+    And User approve the Quote
+    And User click on LogNote Tab
+    And On Lognote Page user check WO status as "L1 Quote Review "
+    Then User Generate Lognote for "L1 Quote Review Complete"
+    And User click on Save and close Button of LognoteTab
+    And User click on GeneralTab
+    And User click on LogNote Tab
+    And On Lognote Page user check WO status as "L2 Asset Team Quote Review"
+    Then User Generate Lognote for "L2 Asset Team Review Complete"
+    And User click on Save and close Button of LognoteTab
+    And User click on GeneralTab
+    And On Lognote Page user check WO status as "L4 Quote Approval Required"
+    Then User Generate Lognote for "L4 Quote Review Complete"
+    And User click on Save and close Button of LognoteTab
+    And User click on GeneralTab
+    And User click on Financials Tab
+    And User fills Actual Stock as "400" and Actual labour as "400"
+    And User fills Actual time as "05" hours and "00" minutes
+    And User Click on Financial Save Button
+    And User click on GeneralTab
+    And User click on LogNote Tab
+    And User click on Documents Tab
+    And User fill WO details as "Air Con | HS- Air Con Fault - Repair - " class as "Completion Certificates" and Sub class as "Completion Certificates"
+    And Select reposiratory as "Cushman & Wakefield"
+    And User Upload document
+    And User click on Save and close Button of DocumentTab
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Work Complete on Site"
+    And User click on save button of General tab
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And User click on WO Status tab and clear it
+    And User select option as "Work Order Complete"
+    And User click on save button of General tab
+    And User click on LogNote Tab
+    And User click on GeneralTab
+    And User click on LogNote Tab
+    And On Lognote Page user check WO status as "Pre Invoice Audit"
+    And User comeback on main Work Order page
+    And User click on LogNote Tab
+    And User click on Associate Work Orders Tab
+    And User verify Associate Work Order is Displayed
+    And User click on Associated linked Work Order
+    And User click on associated Word Oder Edit button
+    Examples:
+      | Contractor |
+      |CWR - Cushman & Wakefield Reactive|
