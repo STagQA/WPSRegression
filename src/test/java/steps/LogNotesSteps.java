@@ -43,6 +43,7 @@ public class LogNotesSteps {
         } catch (SoftAssertionError e) {
             System.err.println("Soft assertion failed: " + e.getMessage());
             // log the error, continue test, or throw if needed
+            log.info(e.getMessage());
         }
 
     }
@@ -82,7 +83,7 @@ public class LogNotesSteps {
     @And("User click on LogNote Tab")
     public void userClickOnLogNoteTab() throws InterruptedException {
         ut.waitTillProcessingIsGone();
-        ut.waitpageload(3);
+        ut.waitpageload(10);
        /* Thread.sleep(5000);*/
         wom.clickonlogNotesTab();
         /*Thread.sleep(500);*/

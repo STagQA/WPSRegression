@@ -140,24 +140,28 @@ public class WOManagementPage extends Utilities {
                     driver.manage().window().maximize();
                    /* ((JavascriptExecutor) driver).executeScript("document.body.style.zoom='90%';");*/
                     clickAndClearTab(problemTypeTab);
-                   /* sendFirstTwoChar(problemTypeTab,problemTypeOption);*/
+                    /*sendFirstTwoChar(problemTypeTab,problemTypeOption);*/
                     By selectProblemFromOption=By.xpath("//li[text()='"+problemTypeOption+"']");
+                    typeFirstTwoCharsAndBeginDropdownSearch(problemTypeTab,problemTypeOption,selectProblemFromOption,WOshowMoreID);
                     selectByClickingShowMore(selectProblemFromOption,WOshowMoreID);
-                    problemTypeTab.sendKeys(Keys.ENTER);
+                   /* problemTypeTab.sendKeys(Keys.ENTER);*/
                     clickAndClearTab(contractTab);
-                    /*sendFirstTwoChar(contractTab,contractTypeOptions);*/
+                   /* sendFirstTwoChar(contractTab,contractTypeOptions);*/
                     By selectContractFromOption=By.xpath("//li[text()='"+contractTypeOptions+"']");
+                    typeFirstTwoCharsAndBeginDropdownSearch(contractTab,contractTypeOptions,selectContractFromOption,WOshowMoreID);
                     selectByClickingShowMore(selectContractFromOption,WOshowMoreID);
                     clickAndClearTab(buildingTab);
                     /*sendFirstTwoChar(buildingTab,buildingTypeOptions);*/
                     By selectBuildingFromOption=By.xpath("//li[text()='"+buildingTypeOptions+"']");
+                    typeFirstTwoCharsAndBeginDropdownSearch(buildingTab,buildingTypeOptions,selectBuildingFromOption,WOshowMoreID);
                     selectByClickingShowMore(selectBuildingFromOption,WOshowMoreID);
                    /* ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", sourceTab);
                     ((JavascriptExecutor) driver).executeScript("arguments[0].click()",sourceTab);
                      sourceTab.clear();*/
                     clickAndClearTab(sourceTab);
-                   /* sendFirstTwoChar(sourceTab,sourceTypeOptions);*/
+                  /*  sendFirstTwoChar(sourceTab,sourceTypeOptions);*/
                     By selectSourceFromOption=By.xpath("//li[text()='"+sourceTypeOptions+"']");
+                    typeFirstTwoCharsAndBeginDropdownSearch(sourceTab,sourceTypeOptions,selectSourceFromOption,WOshowMoreID);
                     selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
                     clickAndClearTab(locationTab);
                     //new

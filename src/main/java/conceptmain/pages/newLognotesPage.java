@@ -22,6 +22,7 @@ public class newLognotesPage extends Utilities {
         logNoteDetailsLogNoteTab.click();
         By showmore= By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_EventsEditor_ctl00_DropDownListEV_EVENT_comboBox_MoreResultsBox");
         By option = By.xpath("//*[text()='"+string+"']");
+        typeFirstTwoCharsAndBeginDropdownSearch(logNoteDetailsLogNoteTab,string,option,showmore);     //new implemented
         selectByClickingShowMore(option,showmore);
     }
 

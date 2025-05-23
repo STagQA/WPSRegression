@@ -60,6 +60,7 @@ public class QuoteSteps {
 
     @And("User create billable quote requested by {string}")
     public void userCreateBillableQuoteRequestedBy(String name) throws InterruptedException {
+        ut.waitTillProcessingIsGone();
         wom.clickonIssuedQuotes();
         qp.clickonquotePagePlusSignButton();
         wom.driverswitchToQuotePage();

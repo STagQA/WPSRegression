@@ -31,6 +31,7 @@ public class WOCreateSteps {
     @And("User comeback on main Work Order page")
     public void userComebackOnMainWorkOrderPage() throws InterruptedException {
         ut.executeCloseWindow(1);
+        ut.waitTillNumberOfWindowsAppear(2);
         ut.switchTONumberedWindow(2);
         ut.waitpageload(5);
         Thread.sleep(500);

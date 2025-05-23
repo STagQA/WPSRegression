@@ -26,9 +26,10 @@ public class GeneralTabPage extends Utilities {
         WOStatusTab.click();
     }
     public void setWoStatus(String status) throws InterruptedException {
-        sendFirstTwoChar(WOstatus,status);
+       /* sendFirstTwoChar(WOStatusTab,status);*/
         By showMoreTab=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteLoC_comboBox_MoreResultsBox");
         By option=By.xpath("//*[text()='"+status+"']");
+        typeFirstTwoCharsAndBeginDropdownSearch(WOStatusTab,status,option,showMoreTab);  //new
         selectByClickingShowMore(option,showMoreTab);
     }
 

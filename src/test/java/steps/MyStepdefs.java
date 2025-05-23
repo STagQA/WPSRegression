@@ -11,7 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.Assert;
 
-
+//THis step defination class contain steps which are common for all tests
 public class MyStepdefs {
     // page loading waits are in the stepDefinitions while fetching texts are in page methods
 
@@ -46,8 +46,6 @@ public class MyStepdefs {
         String actual=wom.expectedTextofadvancedHelpdeskTab();
         Assert.assertTrue("asserting fails of WO managementTab",actual.trim().equals("Advanced Helpdesk"));
         log.info("Wo management:Advanced help desk assertion passed");
-
-
 
     }
 

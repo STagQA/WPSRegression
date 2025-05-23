@@ -3,9 +3,7 @@ package conceptmain.utilities;
 import conceptmain.driverfactory.ManageDriver;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Wait;
@@ -20,14 +18,16 @@ import java.util.Set;
 public class Utilities extends ManageDriver {
 
     public static final Logger log;
+
     static {
         log = LogManager.getLogger(Utilities.class);
     }
-    public void clickonElementsimple(WebElement element){
+
+    public void clickonElementsimple(WebElement element) {
         element.click();
     }
 
-    public String fetchText(WebElement element){
+    public String fetchText(WebElement element) {
         return element.getText();
     }
 
@@ -37,55 +37,105 @@ public class Utilities extends ManageDriver {
                 .until(WebDriver -> Objects.requireNonNull(((JavascriptExecutor) WebDriver)
                         .executeScript("return document.readyState")).equals("complete"));
     }
-    public void waitTillElementisVisibleorclickable(WebElement element){
+
+    public void waitTillElementisVisibleorclickable(WebElement element) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.visibilityOf(element));
         wait.until(ExpectedConditions.elementToBeClickable(element));
     }
- //New
-    public void waitTillElementCLickableByAndClick(By by){
+
+    //New
+    public void waitTillElementCLickableByAndClick(By by) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        WebElement element=wait.until(ExpectedConditions.elementToBeClickable(by));
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(by));
         element.click();
     }
 
     //new
-    public void waitTillProcessingIsGone(){
+    public void waitTillProcessingIsGone() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         List<WebElement> spinner = driver.findElements(By.xpath("//*[text()='Processing']"));
-        if(!spinner.isEmpty() && spinner.get(0).isDisplayed()){
+        if (!spinner.isEmpty() && spinner.get(0).isDisplayed()) {
             wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//*[text()='Processing']")));
         }
     }
-  //new
-    public void sendFirstTwoChar(WebElement element,String string){
-        if(string == null || string.length()<2){
+
+    //new
+   /* public void sendFirstTwoChar(WebElement element, String string) throws InterruptedException {
+        if (string == null || string.length() < 2) {
             throw new IllegalArgumentException("Input must have atleast 2 characters");
         }
-        String firstTwoChar=string.substring(0,2);
+        String firstTwoChar = string.substring(0, 2);
         element.sendKeys(firstTwoChar);
-    }
-    //new
+        Thread.sleep(500);
+        By suggestionLocator = By.xpath("//li[contains(text(),'" + firstTwoChar + "')]");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.presenceOfElementLocated(suggestionLocator));
 
-    public void clickAndClearTab(WebElement element){
+        //new
+
+    }*/
+
+    public void typeFirstTwoCharsAndBeginDropdownSearch(WebElement inputField, String fullOptionText, By optionLocator, By showMoreTabLocator) {
+        if (fullOptionText == null || fullOptionText.length() < 2) {
+            throw new IllegalArgumentException("Input must have at least 2 characters.");
+        }
+
+        String firstTwo = fullOptionText.substring(0, 2);
+
+        // Step 1: Click & clear
+        inputField.click();
+        inputField.clear();
+
+        // Step 2: Type first two chars
+        inputField.sendKeys(firstTwo);
+
+        // Step 3: Wait for any dropdown <li> to appear (indicating DOM updated)
+        By genericDropdownItem = By.xpath("//li");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(genericDropdownItem));
+        } catch (TimeoutException e) {
+            System.out.println("Dropdown list did not appear after sending: " + firstTwo);
+        }
+
+        // Step 4: Check if exact match is already visible
+        List<WebElement> possibleMatches = driver.findElements(optionLocator);
+        for (WebElement match : possibleMatches) {
+            if (match.isDisplayed() && match.getText().trim().equalsIgnoreCase(fullOptionText)) {
+                System.out.println("Desired option already present after typing two characters.");
+                return; // Let selectByClickingShowMore() handle click
+            }
+        }
+
+        // Step 5: If not found, let your show-more logic deal with it
+        System.out.println("Desired option NOT visible — will attempt show more scrolling.");
+    }
+
+
+    //new
+    public void clickAndClearTab(WebElement element) {
         waitTillElementisVisibleorclickable(element);
         element.click();
         element.clear();
+        System.out.println("click and clear done");
     }
+
     //new
-    public void selectByClickingShowMore(By option, By showmoreTab) throws InterruptedException {
+   /* public void selectByClickingShowMore(By option, By showmoreTab) throws InterruptedException {
         int max=20;
         int clicks=0;
         while (clicks < max) {
             List<WebElement> matchOptions =driver.findElements(option);
             if (!matchOptions.isEmpty() && matchOptions.get(0).isDisplayed()) {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);",matchOptions.get(0));
+                WebElement target=driver.findElement(option); //new line
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);",target*//*matchOptions.get(0)*//*);
                 Thread.sleep(500);
-                waitTillElementisVisibleorclickable(matchOptions.get(0));
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();",matchOptions.get(0));
-               /* matchOptions.get(0).click();*/
-                /*Thread.sleep(500);*/
-                log.info("if implemented"+matchOptions.get(0));
+                waitTillElementisVisibleorclickable(target*//*matchOptions.get(0)*//*);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();",target*//*matchOptions.get(0)*//*);
+              *//* matchOptions.get(0).click();
+               Thread.sleep(500);*//*
+               log.info("if implemented"+target*//*matchOptions.get(0)*//*);
                 break;
             } else {
                 List<WebElement> showMoreElements= driver.findElements(showmoreTab);
@@ -105,7 +155,68 @@ public class Utilities extends ManageDriver {
 
             }
         }
+
+    }*/
+
+    //latest
+    public void selectByClickingShowMore(By option, By showmoreTab) {
+        int max = 20;
+        int clicks = 0;
+
+        while (clicks < max) {
+            try {
+                List<WebElement> matchOptions = driver.findElements(option);
+                if (!matchOptions.isEmpty()) {
+                    WebElement match = matchOptions.get(0);
+                    if (!match.isDisplayed()) {
+                        log.info("Dropdown option already selected or not shown. Skipping.");
+                       return;
+                    }
+
+                    // ✅ Re-locate element fresh before interacting
+                    WebElement scrollTarget = driver.findElement(option);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", scrollTarget);
+
+                    // ⬇️ Step 2: Wait for element to be clickable (re-fetch again)
+                    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+                    WebElement clickableTarget = wait.until(ExpectedConditions.elementToBeClickable(option));
+
+                    // ⬇️ Step 3: Click (final re-fetch to avoid stale)
+                    WebElement clickTarget = driver.findElement(option);
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", clickTarget);
+
+                    log.info("Clicked on: "+option);
+                    return;
+                }
+
+                // Handle Show More logic
+                List<WebElement> showMoreElements = driver.findElements(showmoreTab);
+                if (!showMoreElements.isEmpty()) {
+                    WebElement showMore = showMoreElements.get(0);
+                    if (showMore.isDisplayed() && showMore.isEnabled()) {
+                        showMore.click();
+                        clicks++;
+                    } else {
+                        System.out.println("Show More is disabled");
+                        break;
+                    }
+                } else {
+                    System.out.println("Show More not present");
+                    break;
+                }
+
+            } catch (StaleElementReferenceException e) {
+                System.out.println("Caught stale element, retrying...");
+                clicks++;
+            } catch (TimeoutException e) {
+                System.out.println("Timeout waiting for element to be clickable");
+                clicks++;
+            }
+        }
+
+        throw new NoSuchElementException("Option not found after " + max + " attempts: " + option);
     }
+
 
     public void clickUsingJavaScript(WebElement element){
         JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -165,6 +276,9 @@ public class Utilities extends ManageDriver {
 
         }
         System.out.println(driver.getTitle());
+    }
+    public void specificWindowTitled(String windowTitle){
+        driver.switchTo().window(windowTitle);
     }
 
     public String getCurrentWindowName(){

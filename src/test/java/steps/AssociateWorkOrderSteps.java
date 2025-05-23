@@ -123,4 +123,11 @@ public class AssociateWorkOrderSteps {
     public void userClickOnSelectedAssociatedWorkOrder() {
         awp.clickOnAssocitedWO();
     }
+
+    @And("User create New WorkOrder")
+    public void userCreateNewWorkOrder() {
+        ut.switchDriverToNewWindow("New Entity");
+        ut.waitpageload(5);
+        ut.maximizeWindow();
+    }
 }
