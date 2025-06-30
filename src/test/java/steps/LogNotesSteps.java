@@ -30,21 +30,43 @@ public class LogNotesSteps {
 
     @And("User click on LognotesTab and check WO status and verify it is {string}")
     public void userClickOnLognotesTabAndCheckWOStatusAndVerifyItIs(String Expected) throws InterruptedException {
-       /* Thread.sleep(5000);*/
-        ut.waitTillProcessingIsGone();
-        wom.clickonlogNotesTab();
-        String actual=lp.fetch_WO_Status();
-        log.info(actual);
-        String expected=Expected;
-        SoftAssertions softassert=new SoftAssertions();
-        softassert.assertThat(actual).isEqualTo(expected);
+        int maxAttempt=2;
+        int attempt =0;
+        while(attempt<maxAttempt) {
+            /* Thread.sleep(5000);*/
+            ut.waitpageload(10);
+            ut.waitTillProcessingIsGone();
+            wom.clickonlogNotesTab();
+            String actual = lp.fetch_WO_Status();
+            log.info(actual);
+            String expected = Expected;
+            SoftAssertions softassert = new SoftAssertions();
+
+
+            softassert.assertThat(actual).as("Verifying Wo status " + (attempt + 1)).isEqualTo(expected);
+
+            try {
+                softassert.assertAll();
+                break;
+            } catch (SoftAssertionError e) {
+                log.warn(e.getMessage());
+                if (attempt == maxAttempt - 1) {
+                    log.error(e.getMessage());
+                } else {
+                    wom.clickOnGeneralTab();
+                    wom.clickonlogNotesTab();
+                }
+            }
+            attempt++;
+        }
+        /*softassert.assertThat(actual).isEqualTo(expected);
         try {
             softassert.assertAll();
         } catch (SoftAssertionError e) {
             System.err.println("Soft assertion failed: " + e.getMessage());
             // log the error, continue test, or throw if needed
             log.info(e.getMessage());
-        }
+        }*/
 
     }
 
@@ -78,6 +100,7 @@ public class LogNotesSteps {
     @And("User click on Save and close Button of LognoteTab")
     public void userClickOnSaveAndCloseButtonOfLognoteTab() {
        nlp.clickOnSaveAndCloseButtonOfLogNotes();
+       /*ut.waitTillNumberOfWindowsAppear(2);*/
     }
 
     @And("User click on LogNote Tab")
@@ -110,5 +133,68 @@ public class LogNotesSteps {
     public void userMakeCommentAs(String string) {
         nlp.clickAndClearCommentBox();
         nlp.commentOnLogNoteTab(string);
+    }
+
+    @And("User click on {string} lognote")
+    public void userClickOnLognote(String string) {
+        lp.clickOnDesiredLogNote(string);
+        ut.waitTillNumberOfWindowsAppear(3);
+        String windowName = "\n" +
+                "\t"+string+"";
+        ut.switchDriverToNewWindow(windowName);
+    }
+
+    @And("User fetch the message from lognote comment box")
+    public void userFetchTheMessageFromLognoteCommentBox() {
+        String fetchMessage=lp.fetchTextFromLogNoteCommentSection();
+        log.info(fetchMessage);
+
+    }
+
+    @And("User see new window")
+    public void userSeeNewWindow() {
+        String string = "\n" +
+                "\tCompletion Correction Required";
+        ut.switchDriverToNewWindow(string);
+    }
+
+    @Then("User fetch the message from lognote comment box and verify reason as {string}")
+    public void userFetchTheMessageFromLognoteCommentBoxAndVerifyReasonAs(String string) {
+        String expected = string;
+        String fetchMessage=lp.fetchTextFromLogNoteCommentSection().trim();
+        log.info(fetchMessage);
+        SoftAssertions softassert= new SoftAssertions();
+        softassert.assertThat(fetchMessage).isEqualTo(expected);
+        try{
+            softassert.assertAll();
+        }catch(SoftAssertionError e){
+            System.err.println("Assertion fails: "+e.getMessage());
+            log.info(e.getMessage());
+        }
+    }
+
+
+    @Then("User fetch the message form lognote comment box and verify cost has been increased from {int}")
+    public void userFetchTheMessageFormLognoteCommentBoxAndVerifyCostHasBeenIncreasedFrom(int arg0) {
+        String fetchMessage=lp.fetchTextFromLogNoteCommentSection().trim();
+        System.out.println(fetchMessage);
+        lp.labourAndMaterialCostChange(fetchMessage);
+    }
+
+    @And("User click on latest {string} lognote")
+    public void userClickOnLatestLognote(String string) {
+        lp.clickOnLatestCostUpdateLognote();
+        ut.waitTillNumberOfWindowsAppear(3);
+        String windowName = "\n" +
+                "\t"+string+"";
+        ut.switchDriverToNewWindow(windowName);
+        log.info("latest "+string+" has been clicked" );
+    }
+
+    @Then("User fetch the message form lognote comment box and verify cost has been reset to {int}")
+    public void userFetchTheMessageFormLognoteCommentBoxAndVerifyCostHasBeenResetTo(int arg0) {
+        String fetchMessage=lp.fetchTextFromLogNoteCommentSection().trim();
+        System.out.println(fetchMessage);
+        lp.labourAndMaterialCostChange(fetchMessage);
     }
 }

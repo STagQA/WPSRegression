@@ -18,7 +18,7 @@ public class QuoteSteps {
         log = LogManager.getLogger(QuoteSteps.class);
     }
 
-
+  //No usage
     @And("User issue quote of <{int} pounds")
     public void userIssueQuoteOfPounds(int number) throws InterruptedException {
         wom.clickonIssuedQuotes();

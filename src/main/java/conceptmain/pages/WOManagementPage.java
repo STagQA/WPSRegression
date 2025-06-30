@@ -122,6 +122,11 @@ public class WOManagementPage extends Utilities {
 
     @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_FsiEnumDropDownListServType")
     WebElement serviceTypeTab;
+    public void setServiceType(String servType){
+        serviceTypeTab.click();
+        Select select = new Select(serviceTypeTab);
+        select.selectByVisibleText(servType);
+    }
 
     public void generateWorkOrder(boolean answer,String problemTypeOption,String contractTypeOptions,String buildingTypeOptions,String locationTypeOptions,String sourceTypeOptions,String servType) throws InterruptedException {
         String main = driver.getWindowHandle();

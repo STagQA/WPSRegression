@@ -48,6 +48,14 @@
       <version>4.13.2</version>
       <scope>test</scope>
     </dependency>
+ <!--extend report-->
+    <dependency>
+      <groupId>com.aventstack</groupId>
+      <artifactId>extentreports</artifactId>
+      <version>5.1.1</version>
+    </dependency>
+
+
     <!-- Selenium Java -->
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
@@ -80,6 +88,14 @@
       <scope>test</scope>
     </dependency>-->
 
+    <!--combine report generation-->
+    <dependency>
+      <groupId>net.masterthought</groupId>
+      <artifactId>cucumber-reporting</artifactId>
+      <version>5.7.0</version>
+    </dependency>
+
+
   </dependencies>
 
 
@@ -109,6 +125,9 @@
          <artifactId>maven-surefire-plugin</artifactId>
          <version>3.0.0-M7</version>
        </plugin>
+
+       <!--atteched html report -->
+
      </plugins>
    </build>
 </project>

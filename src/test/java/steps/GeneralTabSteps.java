@@ -26,12 +26,11 @@ public class GeneralTabSteps {
     }
     @And("User click on GeneralTab")
     public void userClickOnGeneralTab() throws InterruptedException {
-        Thread.sleep(5000);
+        ut.waitTillProcessingIsGone();
+        /*Thread.sleep(5000);*/
         ut.getallWindoeNames();
         wom.clickOnGeneralTab();
-
-
-
+        log.info("USER CLICK ON GENERAT TAB");
     }
 
     @And("User click on WO Status tab and clear it")
@@ -72,6 +71,16 @@ public class GeneralTabSteps {
         Thread.sleep(500);
         gp.clickOnSaveButton();
         ut.waitTillProcessingIsGone();
+        if(gp.popUpMessageAppear()){
+            System.out.println("pop up appear");
+            log.info("pop up appear");
+            wom.clickonlogNotesTab();
+            wom.clickOnGeneralTab();
+
+        }else{
+            System.out.println("Pop up does not appear");
+            log.info("Wo complete pop up does not appear");
+        }
     }
 
 
@@ -91,4 +100,46 @@ public class GeneralTabSteps {
 
     }
 
+    @And("User set WO status as {string}")
+    public void userSetWOStatusAs(String status) throws InterruptedException {
+        ut.waitTillProcessingIsGone();
+        gp.clearWOStatusTab();
+        gp.clickWOStatusTab();
+        gp.setWoStatus(status);
+        ut.waitTillProcessingIsGone();
+       /* Thread.sleep(500);*/
+        gp.clickOnSaveButton();
+        if(gp.popUpMessageAppear()){
+            System.out.println("pop up appear");
+            log.info("pop up appear");
+            wom.clickonlogNotesTab();
+            wom.clickOnGeneralTab();
+
+        }else{
+            System.out.println("Pop up does not appear");
+            log.info("Wo complete pop up does not appear");
+        }
+        ut.waitTillProcessingIsGone();
+
+    }
+    @And("User set service type as {string}")
+    public void userSetServiceTypeAs(String servType) throws InterruptedException {
+        ut.waitTillProcessingIsGone();
+        wom.setServiceType(servType);
+        ut.waitTillProcessingIsGone();
+        Thread.sleep(500);
+        gp.clickOnSaveButton();
+        if(gp.popUpMessageAppear()){
+            System.out.println("pop up appear");
+            log.info("pop up appear");
+            wom.clickonlogNotesTab();
+            wom.clickOnGeneralTab();
+
+        }else{
+            System.out.println("Pop up does not appear");
+            log.info("Wo complete pop up does not appear");
+        }
+        ut.waitTillProcessingIsGone();
+        log.info("USer set service type as :"+servType);
+    }
 }

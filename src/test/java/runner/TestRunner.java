@@ -2,6 +2,7 @@ package runner;
 
 
 
+import conceptmain.utilities.CucumberReportGenerator;
 import io.cucumber.junit.Cucumber;
 import io.cucumber.junit.CucumberOptions;
 import org.junit.AfterClass;
@@ -12,8 +13,10 @@ import org.junit.runner.RunWith;
          glue= "steps"
         ,plugin = {"pretty"
         ,"html:target/cucumber-report/cucumber.html"
+        ,"json:target/cucumber-report/cucumber.json"
+        ,"rerun:target/failed_scenarios.txt"
          }
-         ,tags = "@Regression"
+         ,tags = "@linkedWO"
         ,monochrome = true
 )
 public class TestRunner {

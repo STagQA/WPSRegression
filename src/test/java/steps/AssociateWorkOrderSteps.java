@@ -36,19 +36,71 @@ public class AssociateWorkOrderSteps {
 
     @And("User click on Associated linked Work Order")
     public void userClickOnAssociatedLinkedWorkOrder() {
-        boolean answer=awp.verifyWOIsVisible();
+        int max=3;
+        int attempts=0;
+        boolean isVisible= false;
+        while(attempts<max){
+            try{
+                isVisible=awp.verifyWOIsVisible();
+            }catch(Exception e){
+                log.info("Visibiiity check failed: "+(attempts+1)+":"+ e.getMessage());
+                isVisible=false;
+            }
+            if(isVisible){
+                log.info("Associated work order is visible on attempt "+(attempts+1));
+                break;
+            }
+
+            log.info("Attempt "+(attempts+1)+" failed. Refreshing tabs....");
+            try{
+                wom.clickOnGeneralTab();
+                wom.clickOnAssociateWorkOrdersTab();
+            }catch (Exception e){
+                log.info("Tab refresh failed on attempt "+(attempts+1)+ ":"+e.getMessage());
+            }
+            attempts++;
+        }
+        //After all attempts not visible
+        if(!isVisible){
+            throw new RuntimeException("Associated work order is not visible after "+max);
+        }
+        // if visible click on
+        try{
+            awp.clickOnAssocitedWO();
+        }catch(Exception e){
+            throw new RuntimeException("Failed to click on work order even though it was visible",e);
+        }
+
+
+      /*  while(attempts<max){
+            isVisible=awp.verifyWOIsVisible();
+
+            if(isVisible){
+                break;
+            }
+            System.out.println("Attempt "+(attempts+1)+"Failed .Refreshing..");
+            wom.clickOnGeneralTab();
+            wom.clickOnAssociateWorkOrdersTab();
+            attempts++;
+        }
+        if(!isVisible){
+            throw new RuntimeException("Associated Work Order Is not visible "+max+ "attempts made");
+        }
+        awp.clickOnAssocitedWO();*/
+      /*  boolean answer=awp.verifyWOIsVisible();
         SoftAssertions softly=new SoftAssertions();
-        softly.assertThat(answer);
+        softly.assertThat(answer).as("true").isTrue();
         try {
             softly.assertAll();
         } catch (SoftAssertionError e) {
             System.err.println("Soft assertion failed: " + e.getMessage());
             // log the error, continue test, or throw if needed
         }
-        awp.clickOnAssocitedWO();
-
-
-
+        if(!answer){
+            wom.clickonlogNotesTab();
+            wom.clickOnAssociateWorkOrdersTab();
+        }
+        awp.clickOnAssocitedWO();*/
     }
 
     @And("User click on associated Word Oder Edit button")

@@ -24,9 +24,7 @@ public class DocumnetsSteps {
     public void userClickOnDocumentsTab() {
         ut.waitTillProcessingIsGone();
         wom.clickOnDocumentsTab();
-
     }
-
     @And("User fill WO details as {string} class as {string} and Sub class as {string}")
     public void userFillWODetailsAsClassAsAndSubClassAs(String Wodetails, String Class, String SubClass) throws InterruptedException {
         dp.clickOnNewDocPlusSign();
@@ -36,12 +34,6 @@ public class DocumnetsSteps {
         ndp.selectDocSubClass(SubClass);
 
     }
-
-    @And("Select reposiratory as {string}")
-    public void selectReposiratoryAs(String repo) throws InterruptedException {
-        ndp.selectrepository(repo);
-    }
-
     @And("User Upload document")
     public void userUploadDocument() {
         ndp.uploadDocument();
@@ -52,5 +44,10 @@ public class DocumnetsSteps {
       ndp.clickonDocumentSaveAndCloseButton();
       Thread.sleep(500);
       ut.getallWindoeNames();
+    }
+
+    @And("Select repository as {string}")
+    public void selectRepositoryAs(String repo) throws InterruptedException {
+        ndp.selectrepository(repo);
     }
 }

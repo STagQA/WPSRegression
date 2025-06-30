@@ -46,9 +46,10 @@ public class newDocumentsPage extends Utilities {
     WebElement repositoryTab;
 
     public void selectrepository(String contractorName) throws InterruptedException {
-        repositoryTab.click();
-        By option=By.xpath("//*[contains(text(),'"+contractorName+"')]");
+       /* repositoryTab.click();*/
+        By option=By.xpath("//li[contains(text(),'"+contractorName+"')]");
         By showMore=By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_ConceptDocumentEditor_ctl00_DropDownEnumListRepository_comboBox_MoreResultsBox");
+        typeFirstTwoCharsAndBeginDropdownSearch(repositoryTab,contractorName,option,showMore); //23/05
         selectByClickingShowMore(option,showMore);
     }
 

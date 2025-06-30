@@ -1,5 +1,6 @@
 package steps;
 
+import conceptmain.pages.GeneralTabPage;
 import conceptmain.pages.LognotesPage;
 import conceptmain.pages.MainPage;
 import conceptmain.pages.WOManagementPage;
@@ -14,6 +15,7 @@ public class WOCreateSteps {
     Utilities ut=new Utilities();
     WOManagementPage wom=new WOManagementPage();
     LognotesPage lp=new LognotesPage();
+    GeneralTabPage gp=new GeneralTabPage();
 
     static {
         log = LogManager.getLogger(WOCreateSteps.class);
@@ -24,7 +26,7 @@ public class WOCreateSteps {
     public void userClickOnAdvancedHelpDeskAndCreateNewWOWithCredentials(String problemTypeOption, String contractTypeOption, String buildingTypeOption, String locationTypeOption, String sourceTypeOption, String servType) throws InterruptedException {
         wom.generateWorkOrder(true,problemTypeOption,contractTypeOption,buildingTypeOption,locationTypeOption,sourceTypeOption,servType);
         String name=wom.returnWOName();
-        log.info("Created WorkOrder Name"+name);
+        log.info("Created WorkOrder Name: "+name);
         //System.out.println(name);
     }
 
@@ -36,4 +38,5 @@ public class WOCreateSteps {
         ut.waitpageload(5);
         Thread.sleep(500);
     }
+
 }

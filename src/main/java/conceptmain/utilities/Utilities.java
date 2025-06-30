@@ -4,16 +4,22 @@ import conceptmain.driverfactory.ManageDriver;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
+import java.util.logging.SimpleFormatter;
 
 public class Utilities extends ManageDriver {
 
@@ -97,6 +103,7 @@ public class Utilities extends ManageDriver {
             wait.until(ExpectedConditions.presenceOfElementLocated(genericDropdownItem));
         } catch (TimeoutException e) {
             System.out.println("Dropdown list did not appear after sending: " + firstTwo);
+            log.info("Dropdown list did not appear after sending: " + firstTwo);
         }
 
         // Step 4: Check if exact match is already visible
@@ -104,6 +111,7 @@ public class Utilities extends ManageDriver {
         for (WebElement match : possibleMatches) {
             if (match.isDisplayed() && match.getText().trim().equalsIgnoreCase(fullOptionText)) {
                 System.out.println("Desired option already present after typing two characters.");
+                log.info("Desired option already present after typing two characters.");
                 return; // Let selectByClickingShowMore() handle click
             }
         }
@@ -119,6 +127,7 @@ public class Utilities extends ManageDriver {
         element.click();
         element.clear();
         System.out.println("click and clear done");
+        log.info("click and clear done");
     }
 
     //new
@@ -240,7 +249,8 @@ public class Utilities extends ManageDriver {
     //new
     public void waitTillNumberOfWindowsAppear(int total){
         WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
-        wait.until(driver->driver.getWindowHandles().size()==total);
+        wait.until(ExpectedConditions.numberOfWindowsToBe(total));
+    /*    wait.until(driver->driver.getWindowHandles().size()==total);*/
         System.out.println("windows Open = "+total);
     }
     public void switchTONumberedWindow(int position) throws InterruptedException {
@@ -288,5 +298,44 @@ public class Utilities extends ManageDriver {
         driver.manage().window().maximize();
     }
 
+    public static String takeScreenshot(WebDriver driver,String scenarioName){
+        TakesScreenshot ts=(TakesScreenshot) driver;
+        File src=ts.getScreenshotAs(OutputType.FILE);
+        String timestamp = new SimpleDateFormat("yyyyMMdd_Hhmmss").format(new Date());
+        String fileName = scenarioName + "_" + timestamp + ".png";
+        File dest = new File("target/screenshots/"+fileName);
+        dest.getParentFile().mkdirs();
+        try{
+            Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            System.out.println("Screenshot saved to: "+dest.getAbsolutePath());
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+     /* return dest.getAbsolutePath();*/
+        return "target/screenshots/"+fileName;
+    }
+
+    public static void clearScreenshotFolder(){
+        File folder= new File("target/screenshots");
+        if(folder.exists() && folder.isDirectory()){
+            for (File file : folder.listFiles()){
+                if (!file.isDirectory()){
+                    file.delete();
+                }
+            }
+            System.out.println("Old screen shorts deleted");
+        }
+    }
+    public void deleteOldExtentReport() {
+        File reportFile = new File("target/extentreports/extent-report.html");
+        if (reportFile.exists()) {
+            reportFile.delete();
+            System.out.println("Old Extent report deleted.");
+        }
+    }
+   public void doubleClick(WebElement element){
+       Actions actions = new Actions(driver);
+       actions.doubleClick(element).perform();
+   }
 
 }

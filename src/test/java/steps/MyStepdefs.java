@@ -35,18 +35,30 @@ public class MyStepdefs {
         ut.waitpageload(2);
         String actual=mp.favouritePageTabText();
         Assert.assertTrue("Favourite Page assertion fails",actual.equals("Favourites"));
-        log.info("User is on Main Page app launched successfully");
+        log.info("USER IS ON MAIN PAGE APP LAUNCHED SUCCESSFULLY");
     }
 
     @When("User click on Work Order Management Tab")
     public void userClickOnWorkOrderManagementTab() {
         ut.waitpageload(2);
         wom.clickOnworkOrderManagementTab();
-        log.info("User click on WO management Tab");
         String actual=wom.expectedTextofadvancedHelpdeskTab();
         Assert.assertTrue("asserting fails of WO managementTab",actual.trim().equals("Advanced Helpdesk"));
-        log.info("Wo management:Advanced help desk assertion passed");
+        log.info("WORK ORDER MANAGEMENT TAB CLICKED");
 
     }
 
+    @And("User Refresh Work order")
+    public void userRefreshWorkOrder() {
+        ut.waitpageload(10);
+        /* Thread.sleep(5000);*/
+        ut.waitTillProcessingIsGone();
+        wom.clickonlogNotesTab();
+        /*Thread.sleep(500);*/
+        System.out.println("click on lognotestab");
+        ut.waitTillProcessingIsGone();
+        /*Thread.sleep(5000);*/
+        wom.clickOnGeneralTab();
+
+    }
 }
