@@ -1,5 +1,6 @@
 package conceptmain.pages;
 
+import conceptmain.utilities.AssociatedtestContext;
 import conceptmain.utilities.Utilities;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
@@ -26,12 +27,16 @@ public class AssociateWorkOrdersPage extends Utilities {
         }
     }
     public void clickOnAssocitedWO(){
-        WebElement element;
+       /* WebElement element;*/
      try {
          WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-         element = wait.until(ExpectedConditions.elementToBeClickable(linkedWO));
+         WebElement element=driver.findElement(linkedWO);
          ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
          wait.until(ExpectedConditions.elementToBeClickable(element));
+        /* WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+         element = wait.until(ExpectedConditions.elementToBeClickable(linkedWO));
+         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+         wait.until(ExpectedConditions.elementToBeClickable(element));*/
          try {
              element.click();
          } catch (ElementClickInterceptedException e) {
@@ -55,6 +60,16 @@ public class AssociateWorkOrdersPage extends Utilities {
     WebElement linkNewWorkOrderButton;
     public void clickOnLinkNewWorkOrderButton(){
         linkNewWorkOrderButton.click();
+    }
+
+    By WONameLocator=By.id("ctl00_ctl00_detailHeaderPlaceHolder_labelDisplayText");
+    public void saveChildWOName(){
+        WebDriverWait wait= new WebDriverWait(driver,Duration.ofSeconds(10));
+        WebElement element=wait.until(ExpectedConditions.visibilityOfElementLocated(WONameLocator));
+        JavascriptExecutor js= (JavascriptExecutor) driver;
+        String value =(String)js.executeScript("return arguments[0].value;",element);
+        System.out.println(value);
+        AssociatedtestContext.setWorkOrderName(value);
     }
 
 }

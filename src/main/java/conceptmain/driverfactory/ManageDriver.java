@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import conceptmain.propertyreader.PropertyReader;
 
@@ -26,6 +27,9 @@ public class ManageDriver {
             driver=new FirefoxDriver();
         }else if(browser.equalsIgnoreCase("edge")){
             driver=new EdgeDriver();
+          /*  EdgeOptions options = new EdgeOptions();
+            options.addArguments("--force-device-scale-factor=0.9");
+            driver=new EdgeDriver(options);*/
         }else {
             System.out.println("Wrong browser name");
         }

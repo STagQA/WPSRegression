@@ -1,10 +1,7 @@
 package conceptmain.pages;
 
 import conceptmain.utilities.Utilities;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -87,5 +84,29 @@ public class GeneralTabPage extends Utilities {
     public void clickOnAssignResourcesTab(){
         waitTillElementCLickableByAndClick(assignresourceTab);
     }
+
+    By faultCode=By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_autoCompleteFaultCode_comboBox_Input");
+
+    public void selectfaultCode(String string){
+        By option=By.xpath("//*[text()='"+string+"']");
+        By showMoreTab= By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_autoCompleteFaultCode_comboBox_MoreResultsBox");
+        WebElement element= driver.findElement(faultCode);
+        typeFirstTwoCharsAndBeginDropdownSearch(element,string,option,showMoreTab);
+        selectByClickingShowMore(option,showMoreTab);
+
+    }
+
+    By faultCodeLocator= By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_autoCompleteFaultCode_comboBox_Input");
+    public void clickOnFaultCodeAndSetCorrectOption(String faultcodeopionstring){
+        WebElement faultCode = driver.findElement(faultCodeLocator);
+        faultCode.click();
+        faultCode.clear();
+        By correctOption= By.xpath("//*[text()='"+faultcodeopionstring+"']");
+        By showMore=By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSEditor_ctl00_autoCompleteFaultCode_comboBox_MoreResultsBox");
+        typeFirstTwoCharsAndBeginDropdownSearch(faultCode,faultcodeopionstring,correctOption,showMore);
+        selectByClickingShowMore(correctOption,showMore);
+
+    }
+
 
 }

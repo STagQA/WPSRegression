@@ -2,6 +2,7 @@ package conceptmain.pages;
 
 import conceptmain.utilities.Utilities;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -27,16 +28,35 @@ public class newFinancePage extends Utilities {
         actualStockTab.clear();
         actualStockTab.sendKeys(number);
     }
-    public boolean checkStockAndLabourTabStatus(){
+    public boolean checkActualTabsStatus(){
         List<WebElement> tabs = Arrays.asList(actualStockTab,actualLabour,miscCosts);
+        List<String> tabNames=Arrays.asList("Actual stock","Actual Labour","Misc cost");
         System.out.println(actualStockTab.isEnabled());
-        for(WebElement element:tabs){
-            if(element.isEnabled()){
-                log.info(element+" is still Enable and can be edited");
+        for(int i=0;i< tabs.size();i++){
+            if(tabs.get(i).isEnabled()){
+                log.info(tabNames.get(i)+" is still Enable and can be edited");
                 return false;
             }
         }
         return true;
+    }
+    public boolean checkActualTabValuesAs(String stock,String labour,String MiscCost){
+        List<WebElement> tabs = Arrays.asList(actualStockTab,actualLabour,miscCosts);
+        List<String> tabNames=Arrays.asList("Actual stock","Actual Labour","Misc cost");
+        List<String> values =Arrays.asList(stock,labour,MiscCost);
+        JavascriptExecutor js=(JavascriptExecutor) driver;
+        boolean allmatch=false;
+        for(int i =0;i< tabs.size();i++){
+            String value=(String)js.executeScript("return arguments[0].value", tabs.get(i));
+            log.info(tabNames.get(i) + " has value as " + value );
+
+            if (value.equals(values.get(i))) {
+                allmatch=true;
+            }else {
+                log.info(tabNames.get(i) + " does not have 0.00 value");
+            }
+        }
+        return allmatch;
     }
 
     @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_F_TASKSFinancialsEditor_ctl00_FlexTimeSpanTimeTaken_textBoxHours")

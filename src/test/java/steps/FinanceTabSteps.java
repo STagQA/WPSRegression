@@ -6,8 +6,14 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+import static conceptmain.driverfactory.ManageDriver.driver;
 
 public class FinanceTabSteps {
 
@@ -39,19 +45,27 @@ public class FinanceTabSteps {
         this.actualLabour=labour;
         nfp.fillActualStock(stock);
         nfp.fillActualLabour(labour);
+        ut.waitTillProcessingIsGone();
     }
 
     @And("User Click on Financial Save Button")
     public void userClickOnFinancialSaveButton() {
         nfp.clickOnFinanceSaveButton();
-        if(nfp.isFinancePagePopUpAppear()){
+        ut.waitTillProcessingIsGone();
+        boolean result= ut.acceptalertIfPresent(3);
+        boolean financepopupappeared = nfp.isFinancePagePopUpAppear();
+        if(financepopupappeared) {
             nfp.acceptFinancePagePopUp();
+        }
+        if(financepopupappeared || result){
             wom.clickOnGeneralTab();
             wom.clickonlogNotesTab();
             wom.clickOnFInancialsTab();
             nfp.fillActualStock(actualStock);
             nfp.fillActualLabour(actualLabour);
             nfp.fillActualTIme(actualHours,actualMinutes);
+            nfp.clickOnFinanceSaveButton();
+            ut.waitTillProcessingIsGone();
         }
 
     }
@@ -65,13 +79,24 @@ public class FinanceTabSteps {
     }
 
     @Then("User check in Financial Tab actual values is editable or not")
-    public void userCheckInFinancialTabActualValuesIsEditableOrNot() {
-       if(nfp.checkStockAndLabourTabStatus()){
+    public void userCheckInFinancialTabActualValuesIsEditableOrNot() throws InterruptedException {
+        Thread.sleep(500);
+       if(nfp.checkActualTabsStatus()){
            log.info("Everything is locked in finance Tab");
        }else {
-           log.info("Actual cost is still editable");
+           log.info("Actual Tab element is still editable");
        }
 
     }
 
+    @And("User verify the value of actualtab values as Actual stock {string} Actual labour {string} and Misc cost {string}")
+    public void userVerifyTheValueOfActualtabValuesAsActualStockActualLabourAndMiscCost(String stock, String labour, String MiscCost) {
+        boolean result=nfp.checkActualTabValuesAs(stock,labour,MiscCost);
+        if(result){
+            log.info("Actual cost tabs values matched");
+        }else{
+            log.error("Actual cost values does not matched");
+        }
+
+    }
 }

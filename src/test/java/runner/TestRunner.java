@@ -16,7 +16,7 @@ import org.junit.runner.RunWith;
         ,"json:target/cucumber-report/cucumber.json"
         ,"rerun:target/failed_scenarios.txt"
          }
-         ,tags = "@linkedWO"
+         ,tags = "@Smoke and @Temp"
         ,monochrome = true
 )
 public class TestRunner {

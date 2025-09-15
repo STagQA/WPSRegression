@@ -1,6 +1,7 @@
 package steps;
 
 import conceptmain.pages.*;
+import conceptmain.utilities.AssociatedtestContext;
 import conceptmain.utilities.Utilities;
 import io.cucumber.java.en.And;
 import org.apache.logging.log4j.LogManager;
@@ -68,7 +69,15 @@ public class AssociateWorkOrderSteps {
         try{
             awp.clickOnAssocitedWO();
         }catch(Exception e){
-            throw new RuntimeException("Failed to click on work order even though it was visible",e);
+            log.warn("First click does not work refreshing WO and trying to click again");
+            try{
+                //Refresh steps
+                wom.clickonlogNotesTab();
+                wom.clickOnAssociateWorkOrdersTab();
+                awp.clickOnAssocitedWO();
+            }catch(Exception retry) {
+                throw new RuntimeException("Failed to click on work order even though it was visible", retry);
+            }
         }
 
 
@@ -110,6 +119,7 @@ public class AssociateWorkOrderSteps {
         ut.getallWindoeNames();
         ut.switchTONumberedWindow(3);
         ut.maximizeWindow();
+
     }
 
     @And("User switch to main window")
@@ -181,5 +191,45 @@ public class AssociateWorkOrderSteps {
         ut.switchDriverToNewWindow("New Entity");
         ut.waitpageload(5);
         ut.maximizeWindow();
+    }
+
+    @And("User check abortive WO is visible")
+    public void userCheckAbortiveWOIsVisible() {
+        int max=3;
+        int attempts=0;
+        boolean isVisible= false;
+        while(attempts<max){
+            try{
+                isVisible=awp.verifyWOIsVisible();
+            }catch(Exception e){
+                log.info("Visibiiity check failed: "+(attempts+1)+":"+ e.getMessage());
+                isVisible=false;
+            }
+            if(isVisible){
+                log.info("Associated work order is visible on attempt "+(attempts+1));
+                break;
+            }
+
+            log.info("Attempt "+(attempts+1)+" failed. Refreshing tabs....");
+            try{
+                wom.clickOnGeneralTab();
+                wom.clickOnAssociateWorkOrdersTab();
+            }catch (Exception e){
+                log.info("Tab refresh failed on attempt "+(attempts+1)+ ":"+e.getMessage());
+            }
+            attempts++;
+        }
+        //After all attempts not visible
+        if(!isVisible){
+            throw new RuntimeException("Associated work order is not visible after "+max);
+        }
+    }
+
+    @And("User save child WO id")
+    public void userSaveChildWOId() {
+      awp.saveChildWOName();
+      String WorkOrderID= AssociatedtestContext.getWorkOrderName().split("-")[0];
+      System.out.println(WorkOrderID.trim());
+
     }
 }

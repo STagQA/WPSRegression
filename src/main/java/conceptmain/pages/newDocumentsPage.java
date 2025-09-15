@@ -6,6 +6,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 public class newDocumentsPage extends Utilities {
 
     public newDocumentsPage() {
@@ -57,7 +60,10 @@ public class newDocumentsPage extends Utilities {
     WebElement browseButton;
 
     public void uploadDocument(){
-        browseButton.sendKeys("C:/PERSONAL/automation upload file/doc.docx");
+        Path upload= Paths.get("src/test/resources/testData","doc.docx").toAbsolutePath();
+        System.out.println(upload);
+        browseButton.sendKeys(upload.toString());
+        /*browseButton.sendKeys("C:/PERSONAL/automation upload file/doc.docx");*/
     }
 
     @FindBy(id="ctl00_ctl00_ToolbarEx_SaveAndClose")

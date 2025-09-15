@@ -104,15 +104,30 @@ public class Utilities extends ManageDriver {
         } catch (TimeoutException e) {
             System.out.println("Dropdown list did not appear after sending: " + firstTwo);
             log.info("Dropdown list did not appear after sending: " + firstTwo);
+        } catch (StaleElementReferenceException e){
+            System.out.println("Stale element not found");
+            log.info("Stale element");
         }
 
         // Step 4: Check if exact match is already visible
+        WebDriverWait optionWait=new WebDriverWait(driver,Duration.ofSeconds(5));
+        try{
+            optionWait.ignoring(StaleElementReferenceException.class)
+                    .until(ExpectedConditions.visibilityOfElementLocated(optionLocator));
+        }catch(TimeoutException e){
+            log.info("Dezired correct option not available yet");
+        }
+        //refind
         List<WebElement> possibleMatches = driver.findElements(optionLocator);
         for (WebElement match : possibleMatches) {
-            if (match.isDisplayed() && match.getText().trim().equalsIgnoreCase(fullOptionText)) {
-                System.out.println("Desired option already present after typing two characters.");
-                log.info("Desired option already present after typing two characters.");
-                return; // Let selectByClickingShowMore() handle click
+            try {
+                if (match.isDisplayed() && match.getText().trim().equalsIgnoreCase(fullOptionText)) {
+                    System.out.println("Desired option already present after typing two characters.");
+                    log.info("Desired option already present after typing two characters.");
+                    return; // Let selectByClickingShowMore() handle click
+                }
+            }catch(StaleElementReferenceException ignore){
+
             }
         }
 
@@ -338,4 +353,55 @@ public class Utilities extends ManageDriver {
        actions.doubleClick(element).perform();
    }
 
+    public void switchToLatestWindow() {
+        Set<String> windowHandles = driver.getWindowHandles();
+        String lastHandle = windowHandles.toArray(new String[0])[windowHandles.size() - 1];
+        driver.switchTo().window(lastHandle);
+        log.info("Switched to the latest opened window");
+    }
+    public boolean acceptalertIfPresent(int timeoutInSeconds){
+
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds));
+            Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+            log.warn("Alert found with text: " + alert.getText());
+            alert.accept();
+            return true;
+        } catch (TimeoutException e) {
+            log.info("No alert found, continuing execution...");
+            return false;
+        }
+    }
+    public boolean isDisplayed(By by){
+        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+        boolean result=element.isDisplayed();
+        return result;
+    }
+    public By parseLocator(String spec){
+        String[] parts=spec.split(":",2);
+        if(parts.length !=2){
+            throw new IllegalArgumentException("Bad locator spec please use valid  key:value pair "+spec);
+        }
+        String kind =parts[0].trim().toLowerCase();
+        String val=parts[1].trim();
+
+        switch(kind){
+            case "css":
+                return By.cssSelector(val);
+            case "xpath":
+                return By.xpath(val);
+            case "id":
+                return By.id(val);
+            case "name":
+                return By.name(val);
+            case "class":
+                return By.className(val);
+            case "text":
+                return By.xpath("//*[text()='"+val+"']");
+            default:
+                throw new IllegalArgumentException("Unsupported locator "+kind);
+
+        }
+    }
 }

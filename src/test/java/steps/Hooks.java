@@ -8,8 +8,12 @@ import conceptmain.pages.SigninPage;
 import conceptmain.propertyreader.PropertyReader;
 import conceptmain.utilities.Utilities;
 import io.cucumber.java.Scenario;
+import org.apache.logging.log4j.ThreadContext;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -27,6 +31,8 @@ public class Hooks extends Utilities {
             deleteOldExtentReport();
             isScreenshotFolderCleared = true;
         }
+        ThreadContext.put("scenarioName", scenario.getName()); // log 4j to add scenario name before
+        log.info("=======================SCENARIO:"+scenario.getName()+"   ==============================");
         String featureName = getFeatureNameFromScenario(scenario);
         ExtentReportManager.getReporter();
         ExtentReportManager.createFeature(featureName);
@@ -42,6 +48,17 @@ public class Hooks extends Utilities {
         sp.clickonSignInButton();
 
     }
+    //Security test driver set up
+  /*  WebDriver bravedriver;
+    @Before(value = "@nologinrequire", order = 0)
+    public void startBravedriver(){
+        String bravepath="C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe";
+        ChromeOptions options = new ChromeOptions();
+        options.setBinary(bravepath);
+        options.addArguments("--start-maximized");
+        bravedriver = new ChromeDriver(options);
+
+    }*/
 
     @After
     public void tearDown(Scenario scenario) throws IOException {
@@ -66,6 +83,8 @@ public class Hooks extends Utilities {
             }*/
               /*takeScreenshot(driver,scenairoName);*/
         }
+        log.info("========================END SCENARIO====================================");
+        ThreadContext.clearMap();//log4j file
         ExtentReportManager.flushReport();
         closebrowser();
     }

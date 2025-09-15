@@ -41,6 +41,7 @@ public class MyStepdefs {
     @When("User click on Work Order Management Tab")
     public void userClickOnWorkOrderManagementTab() {
         ut.waitpageload(2);
+        ut.waitTillProcessingIsGone();
         wom.clickOnworkOrderManagementTab();
         String actual=wom.expectedTextofadvancedHelpdeskTab();
         Assert.assertTrue("asserting fails of WO managementTab",actual.trim().equals("Advanced Helpdesk"));

@@ -3,6 +3,7 @@ package conceptmain.pages;
 import conceptmain.utilities.Utilities;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.CacheLookup;
@@ -43,6 +44,16 @@ public class LognotesPage extends Utilities {
       By lognote=By.xpath("//td[text()='"+string+"']");
       WebElement element=driver.findElement(lognote);
       doubleClick(element);
+    }
+    public boolean isLogNoteDisplayed(String string){
+        By lognoteLocator=By.xpath("//td[text()='"+string+"']");
+        try{
+            WebElement lognote=new WebDriverWait(driver,Duration.ofSeconds(3))
+                    .until(ExpectedConditions.visibilityOfElementLocated(lognoteLocator));
+            return lognote.isDisplayed();
+        }catch (TimeoutException e){
+            return false;
+        }
     }
     By commentSectionLogNote=By.id("ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_EventsEditor_ctl00_TextBoxEV_COMMENTS");
     public String fetchTextFromLogNoteCommentSection(){
@@ -107,5 +118,20 @@ public class LognotesPage extends Utilities {
     public void clickOnLatestCostUpdateLognote(){
       doubleClick(latestWOCostUpdate);
     }
+
+    @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_EventsEditor_ctl00_ntxtFinancialValue_NumericTextBox")
+    WebElement financeValueLognoteTab;
+
+   public void clickAndSendValueInFinancialValue(String string){
+       financeValueLognoteTab.click();
+       financeValueLognoteTab.clear();
+       financeValueLognoteTab.sendKeys(string);
+   }
+   @FindBy(id="ctl00_ctl00_contentPlaceHolderRoot_contentPlaceHolder_EventsEditor_ctl00_TextBoxEV_COMMENTS")
+   WebElement commentBox;
+
+   public void addComment(String string){
+       commentBox.sendKeys(string);
+   }
 
 }

@@ -95,6 +95,15 @@ public class QuoteSteps {
         qp.clickOnIssueQuoteButton();
         Thread.sleep(500);
         System.out.println("waitfor approvedoen");
+
     }
 
+    @And("User close the Quote window")
+    public void userCloseTheQuoteWindow() throws InterruptedException {
+        Thread.sleep(2000);
+        ut.executeCloseWindow(1);
+        Thread.sleep(5000);
+        ut.getallWindoeNames();
+        nqp.checkOnWhichPageBrowserIs();
+    }
 }

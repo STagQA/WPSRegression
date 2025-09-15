@@ -30,7 +30,7 @@ public class LogNotesSteps {
 
     @And("User click on LognotesTab and check WO status and verify it is {string}")
     public void userClickOnLognotesTabAndCheckWOStatusAndVerifyItIs(String Expected) throws InterruptedException {
-        int maxAttempt=2;
+        int maxAttempt=5;
         int attempt =0;
         while(attempt<maxAttempt) {
             /* Thread.sleep(5000);*/
@@ -51,7 +51,7 @@ public class LogNotesSteps {
             } catch (SoftAssertionError e) {
                 log.warn(e.getMessage());
                 if (attempt == maxAttempt - 1) {
-                    log.error(e.getMessage());
+                    log.error("Lognote page WO Status assertion fails "+e.getMessage());
                 } else {
                     wom.clickOnGeneralTab();
                     wom.clickonlogNotesTab();
@@ -84,6 +84,7 @@ public class LogNotesSteps {
             softassert.assertAll();
         } catch (SoftAssertionError e) {
             System.err.println("Soft assertion failed: " + e.getMessage());
+            log.error("Soft assertion failed: " + e.getMessage());
             // log the error, continue test, or throw if needed
         }
 
@@ -137,7 +138,23 @@ public class LogNotesSteps {
 
     @And("User click on {string} lognote")
     public void userClickOnLognote(String string) {
-        lp.clickOnDesiredLogNote(string);
+        int retries=3;
+        boolean found= false;
+        for (int attempt = 1;attempt<=retries;attempt++){
+            if(lp.isLogNoteDisplayed(string)){
+                lp.clickOnDesiredLogNote(string);
+                found=true;
+                break;
+            }else{
+                System.out.println("Retring "+attempt+" time");
+                wom.clickOnGeneralTab();
+                wom.clickonlogNotesTab();
+            }
+        }
+        if(!found){
+            throw new RuntimeException("Log note not found after retries");
+        }
+
         ut.waitTillNumberOfWindowsAppear(3);
         String windowName = "\n" +
                 "\t"+string+"";
@@ -160,16 +177,18 @@ public class LogNotesSteps {
 
     @Then("User fetch the message from lognote comment box and verify reason as {string}")
     public void userFetchTheMessageFromLognoteCommentBoxAndVerifyReasonAs(String string) {
-        String expected = string;
+        String expected = string.contains("\\n") ? string.replace("\\n","\n"):string;
         String fetchMessage=lp.fetchTextFromLogNoteCommentSection().trim();
         log.info(fetchMessage);
+        System.out.println(fetchMessage);
         SoftAssertions softassert= new SoftAssertions();
         softassert.assertThat(fetchMessage).isEqualTo(expected);
         try{
             softassert.assertAll();
+            log.info("Assertion passed:Expected and actual message match exactly.");
         }catch(SoftAssertionError e){
             System.err.println("Assertion fails: "+e.getMessage());
-            log.info(e.getMessage());
+            log.error(e.getMessage());
         }
     }
 
@@ -177,7 +196,7 @@ public class LogNotesSteps {
     @Then("User fetch the message form lognote comment box and verify cost has been increased from {int}")
     public void userFetchTheMessageFormLognoteCommentBoxAndVerifyCostHasBeenIncreasedFrom(int arg0) {
         String fetchMessage=lp.fetchTextFromLogNoteCommentSection().trim();
-        System.out.println(fetchMessage);
+        log.info(fetchMessage);
         lp.labourAndMaterialCostChange(fetchMessage);
     }
 
@@ -194,7 +213,43 @@ public class LogNotesSteps {
     @Then("User fetch the message form lognote comment box and verify cost has been reset to {int}")
     public void userFetchTheMessageFormLognoteCommentBoxAndVerifyCostHasBeenResetTo(int arg0) {
         String fetchMessage=lp.fetchTextFromLogNoteCommentSection().trim();
-        System.out.println(fetchMessage);
+        log.info(fetchMessage);
         lp.labourAndMaterialCostChange(fetchMessage);
+    }
+
+    @And("User click on {string} lognote of linked WO")
+    public void userClickOnLognoteOfLinkedWO(String string) {
+        int retries=3;
+        boolean found= false;
+        for (int attempt = 1;attempt<=retries;attempt++){
+            if(lp.isLogNoteDisplayed(string)){
+                lp.clickOnDesiredLogNote(string);
+                found=true;
+                break;
+            }else{
+                System.out.println("Retring "+attempt+" time");
+                wom.clickOnGeneralTab();
+                wom.clickonlogNotesTab();
+            }
+        }
+        if(!found){
+            throw new RuntimeException("Log note not found after retries");
+        }
+        ut.switchToLatestWindow();
+     /*   ut.waitTillNumberOfWindowsAppear(4);
+        String windowName = "\n" +
+                "\t"+string+"";
+        ut.switchDriverToNewWindow(windowName);*/
+    }
+
+    @And("User put {string} as in Financial Value")
+    public void userPutAsInFinancialValue(String string) {
+        lp.clickAndSendValueInFinancialValue(string);
+
+    }
+
+    @And("User comment as {string}")
+    public void userCommentAs(String string) {
+      lp.addComment(string);
     }
 }

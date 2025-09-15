@@ -4,10 +4,12 @@ import conceptmain.pages.GeneralTabPage;
 import conceptmain.pages.LognotesPage;
 import conceptmain.pages.MainPage;
 import conceptmain.pages.WOManagementPage;
+import conceptmain.utilities.TestContext;
 import conceptmain.utilities.Utilities;
 import io.cucumber.java.en.And;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.core.appender.rolling.SizeBasedTriggeringPolicy;
 
 public class WOCreateSteps {
     public static final Logger log;
@@ -26,8 +28,10 @@ public class WOCreateSteps {
     public void userClickOnAdvancedHelpDeskAndCreateNewWOWithCredentials(String problemTypeOption, String contractTypeOption, String buildingTypeOption, String locationTypeOption, String sourceTypeOption, String servType) throws InterruptedException {
         wom.generateWorkOrder(true,problemTypeOption,contractTypeOption,buildingTypeOption,locationTypeOption,sourceTypeOption,servType);
         String name=wom.returnWOName();
+        TestContext.setWorkOrderName(name);
         log.info("Created WorkOrder Name: "+name);
-        //System.out.println(name);
+        String workOrderID=TestContext.getWorkOrderName().split("-")[0];
+        System.out.println(name);
     }
 
     @And("User comeback on main Work Order page")

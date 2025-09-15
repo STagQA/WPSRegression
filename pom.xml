@@ -95,6 +95,20 @@
       <version>5.7.0</version>
     </dependency>
 
+    <!--pico container-->
+    <dependency>
+      <groupId>io.cucumber</groupId>
+      <artifactId>cucumber-picocontainer</artifactId>
+      <version>7.14.0</version> <!-- use your current cucumber version -->
+      <scope>test</scope>
+    </dependency>
+    <!-- driver dependency-->
+    <dependency>
+      <groupId>io.github.bonigarcia</groupId>
+      <artifactId>webdrivermanager</artifactId>
+      <version>5.9.2</version> <!-- use latest stable -->
+    </dependency>
+
 
   </dependencies>
 
