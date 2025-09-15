@@ -4448,3 +4448,49 @@ The following assertion failed:
 15-09-2025 15:06:57 INFO  smokeSteps:409 - ASSERTION PASS:Clicking Timesheets  top panel TIme Records Text is visible
 15-09-2025 15:06:58 INFO  smokeSteps:416 - ASSERTION PASS:Clicking Work Permits  permit title sorting is visible
 15-09-2025 15:06:58 INFO  Utilities:86 - ========================END SCENARIO====================================
+15-09-2025 19:16:10 INFO  Utilities:35 - =======================SCENARIO:The current URl schemes should be HTTPS   ==============================
+15-09-2025 19:16:29 INFO  Utilities:35 - [Concept=C969385782F3A036F06B4756AABDFA1B0A7C79B5082BD554D7AB50A44F16DCDF72B1D3A930620550DB99ACCDF18B4FF1F0B7AC6339B99FC0914A8ABCA2110F18A531805CDE2397FB4BB3FD5E89E571706615920DFEED6FE48C8CD3B75826BEB1C8850D153316D1A7F471E2BAFEC009C2CDEF56404B26758D26BD86EE7CAEBEB84516803A; path=/DWPStagedEvo/; domain=stageconcept.dwp-estates-integrator.co.uk; sameSite=Lax, ASP.NET_SessionId=hzm33bsfp3c2arpkxagtlqaw; path=/DWPStagedEvo/; domain=stageconcept.dwp-estates-integrator.co.uk; sameSite=Lax, MainNavigator=ctl00_FsiNavigator1_panelBar_i0; expires=Tue, 20 Oct 2026 18:16:29 GMT; path=/DWPStagedEvo/; domain=stageconcept.dwp-estates-integrator.co.uk; sameSite=Lax]
+15-09-2025 19:16:29 INFO  Utilities:37 - document.cookie = ASP.NET_SessionId=hzm33bsfp3c2arpkxagtlqaw; MainNavigator=ctl00_FsiNavigator1_panelBar_i0
+15-09-2025 19:16:29 INFO  smokeSteps:43 - OK: 'Concept' cookie is not exposed to JavaScript (HttpOnly working).
+15-09-2025 19:16:29 INFO  Utilities:86 - ========================END SCENARIO====================================
+15-09-2025 19:16:31 INFO  Utilities:35 - =======================SCENARIO:Checking mainWindow left Panel options are working   ==============================
+15-09-2025 19:16:34 INFO  smokeSteps:119 - Log in again
+15-09-2025 19:16:37 INFO  MyStepdefs:48 - WORK ORDER MANAGEMENT TAB CLICKED
+15-09-2025 19:16:38 INFO  smokeSteps:374 - ASSERTION PASS:clicking Work Orders Tab WO are visible
+15-09-2025 19:16:40 INFO  smokeSteps:362 - ASSERTION PASS: Advanced Helpdesk clicking Advanced HelpdeskNew window title does get matched
+15-09-2025 19:16:42 INFO  smokeSteps:362 - ASSERTION PASS: Contact Work Orders clicking Contact Work OrdersNew window title does get matched
+15-09-2025 19:16:44 INFO  smokeSteps:362 - ASSERTION PASS: Helpdesk clicking HelpdeskNew window title does get matched
+15-09-2025 19:16:45 INFO  smokeSteps:381 - ASSERTION PASS:Clicking Work Order Appointments  Appointment type filter is visible
+15-09-2025 19:16:46 INFO  smokeSteps:388 - ASSERTION PASS:Clicking Historic PPM Issues  Top panel Historic PPM text is visible
+15-09-2025 19:16:47 INFO  smokeSteps:395 - ASSERTION PASS:Clicking Issue PPMs  PPM Details Filter tab is visible
+15-09-2025 19:16:51 INFO  smokeSteps:362 - ASSERTION PASS: PPM Planner clicking PPM PlannerNew window title does get matched
+15-09-2025 19:16:52 INFO  smokeSteps:362 - ASSERTION PASS: PPM Planner Report clicking PPM Planner ReportNew window title does get matched
+15-09-2025 19:16:53 INFO  smokeSteps:362 - ASSERTION PASS: Planned Maintenance Summary clicking Planned Maintenance SummaryNew window title does get matched
+15-09-2025 19:16:56 INFO  smokeSteps:362 - ASSERTION PASS: Resource Planner clicking Resource PlannerNew window title does get matched
+15-09-2025 19:17:00 INFO  smokeSteps:402 - ASSERTION PASS:Clicking Scheduled Work Order Templates  scheduled WO template sorting is visible
+15-09-2025 19:17:01 INFO  smokeSteps:409 - ASSERTION PASS:Clicking Timesheets  top panel TIme Records Text is visible
+15-09-2025 19:17:03 INFO  smokeSteps:416 - ASSERTION PASS:Clicking Work Permits  permit title sorting is visible
+15-09-2025 19:17:03 INFO  Utilities:86 - ========================END SCENARIO====================================
+15-09-2025 20:56:25 INFO  Utilities:35 - =======================SCENARIO:The current URl schemes should be HTTPS   ==============================
+15-09-2025 20:56:32 INFO  Utilities:35 - [Concept=8DBDC137628696BA40EADEE7CA0FC3B4DF205F41D12B2B61FAADE62D508812B5D1C3867D9E730944CFECA819ACC70248E03ACCA9D8270090324FFC9F535E93F2129C65FA51C1B7C4317768B3167F513777D947B5F40C276A8B3B019CB03FF0310272DD59A82E8F1CCBE2FDAC0038385AE1D6B8C0DE4D0C898638A6A1029EBA9C85A96BF8; path=/DWPStagedEvo/; domain=stageconcept.dwp-estates-integrator.co.uk; sameSite=Lax, ASP.NET_SessionId=km22n1ragd40tfp1naxsegrz; path=/DWPStagedEvo/; domain=stageconcept.dwp-estates-integrator.co.uk; sameSite=Lax, MainNavigator=ctl00_FsiNavigator1_panelBar_i0; expires=Tue, 20 Oct 2026 19:56:31 GMT; path=/DWPStagedEvo/; domain=stageconcept.dwp-estates-integrator.co.uk; sameSite=Lax]
+15-09-2025 20:56:32 INFO  Utilities:37 - document.cookie = ASP.NET_SessionId=km22n1ragd40tfp1naxsegrz; MainNavigator=ctl00_FsiNavigator1_panelBar_i0
+15-09-2025 20:56:32 INFO  smokeSteps:43 - OK: 'Concept' cookie is not exposed to JavaScript (HttpOnly working).
+15-09-2025 20:56:32 INFO  Utilities:86 - ========================END SCENARIO====================================
+15-09-2025 20:56:33 INFO  Utilities:35 - =======================SCENARIO:Checking mainWindow left Panel options are working   ==============================
+15-09-2025 20:56:38 INFO  smokeSteps:119 - Log in again
+15-09-2025 20:56:38 INFO  MyStepdefs:48 - WORK ORDER MANAGEMENT TAB CLICKED
+15-09-2025 20:56:39 INFO  smokeSteps:374 - ASSERTION PASS:clicking Work Orders Tab WO are visible
+15-09-2025 20:56:40 INFO  smokeSteps:362 - ASSERTION PASS: Advanced Helpdesk clicking Advanced HelpdeskNew window title does get matched
+15-09-2025 20:56:41 INFO  smokeSteps:362 - ASSERTION PASS: Contact Work Orders clicking Contact Work OrdersNew window title does get matched
+15-09-2025 20:56:42 INFO  smokeSteps:362 - ASSERTION PASS: Helpdesk clicking HelpdeskNew window title does get matched
+15-09-2025 20:56:43 INFO  smokeSteps:381 - ASSERTION PASS:Clicking Work Order Appointments  Appointment type filter is visible
+15-09-2025 20:56:44 INFO  smokeSteps:388 - ASSERTION PASS:Clicking Historic PPM Issues  Top panel Historic PPM text is visible
+15-09-2025 20:56:44 INFO  smokeSteps:395 - ASSERTION PASS:Clicking Issue PPMs  PPM Details Filter tab is visible
+15-09-2025 20:56:45 INFO  smokeSteps:362 - ASSERTION PASS: PPM Planner clicking PPM PlannerNew window title does get matched
+15-09-2025 20:56:46 INFO  smokeSteps:362 - ASSERTION PASS: PPM Planner Report clicking PPM Planner ReportNew window title does get matched
+15-09-2025 20:56:46 INFO  smokeSteps:362 - ASSERTION PASS: Planned Maintenance Summary clicking Planned Maintenance SummaryNew window title does get matched
+15-09-2025 20:56:48 INFO  smokeSteps:362 - ASSERTION PASS: Resource Planner clicking Resource PlannerNew window title does get matched
+15-09-2025 20:56:48 INFO  smokeSteps:402 - ASSERTION PASS:Clicking Scheduled Work Order Templates  scheduled WO template sorting is visible
+15-09-2025 20:56:49 INFO  smokeSteps:409 - ASSERTION PASS:Clicking Timesheets  top panel TIme Records Text is visible
+15-09-2025 20:56:50 INFO  smokeSteps:416 - ASSERTION PASS:Clicking Work Permits  permit title sorting is visible
+15-09-2025 20:56:50 INFO  Utilities:86 - ========================END SCENARIO====================================
