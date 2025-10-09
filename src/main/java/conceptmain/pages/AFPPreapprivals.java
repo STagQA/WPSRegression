@@ -3,6 +3,7 @@ package conceptmain.pages;
 import conceptmain.utilities.AFPUtilities;
 import conceptmain.utilities.TestContext;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -22,23 +23,58 @@ public class AFPPreapprivals extends AFPUtilities {
 
 
     By catagoryLocator= By.cssSelector("#ddlCategory_selectId > span");
-    public void clickOnCatagory(){
+    public void clickOnCatagory() throws InterruptedException {
         WebDriverWait wait=new WebDriverWait(edgedriver, Duration.ofSeconds(10));
         WebElement catagory=wait.until(ExpectedConditions.elementToBeClickable(catagoryLocator));
+        Thread.sleep(5000);
         catagory.click();
     }
 
-    public void clickOnOption(String string){
+    public void clickOnOption(String string) throws InterruptedException {
         By optionLocator=By.xpath("//*[@class='k-list-item-text'][text()='"+string+"']");
         WebDriverWait wait=new WebDriverWait(edgedriver, Duration.ofSeconds(10));
-        WebElement option=wait.until(ExpectedConditions.elementToBeClickable(optionLocator));
-        option.click();
+        try {
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(By.className("k-list-optionlabel")));
+
+        // Wait for dropdown list to be visible
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("k-list-item-text")));
+
+        // Wait for the specific option
+        WebElement option = wait.until(ExpectedConditions.elementToBeClickable(optionLocator));
+
+        // Check if element is actually visible and not covered
+        if (option.isDisplayed() && option.isEnabled()) {
+            // Scroll to center the element
+            ((JavascriptExecutor) edgedriver).executeScript(
+                    "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", option);
+
+            // Small wait for scroll to complete
+            Thread.sleep(500); // Increased from 300ms
+
+            // Try click
+            option.click();
+        } else {
+            throw new Exception("Element not properly visible");
+        }
+
+    } catch (Exception e) {
+        System.out.println("Normal click failed: " + e.getMessage() + ". Trying JavaScript click...");
+
+        // JavaScript click as backup
+        WebElement option = wait.until(ExpectedConditions.presenceOfElementLocated(optionLocator));
+        ((JavascriptExecutor) edgedriver).executeScript("arguments[0].click();", option);
+    }
+      /*  WebElement option=wait.until(ExpectedConditions.elementToBeClickable(optionLocator));
+        Thread.sleep(500);
+        option.click();*/
     }
 
+
     By subCatagoryTablocatpr=By.cssSelector("#ddlSubCategory_selectId > span");
-    public void clickOnSubCatagoryTab(){
+    public void clickOnSubCatagoryTab() throws InterruptedException {
         WebDriverWait wait=new WebDriverWait(edgedriver, Duration.ofSeconds(10));
         WebElement subCatagoryTab=wait.until(ExpectedConditions.elementToBeClickable(subCatagoryTablocatpr));
+        Thread.sleep(500);
         subCatagoryTab.click();
     }
 

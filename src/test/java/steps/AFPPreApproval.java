@@ -1,6 +1,7 @@
 package steps;
 
 import conceptmain.pages.AFPPreapprivals;
+import conceptmain.utilities.AFPUtilities;
 import conceptmain.utilities.TestContext;
 import conceptmain.utilities.edgeDriverContext;
 import io.cucumber.java.en.And;
@@ -16,6 +17,7 @@ public class AFPPreApproval {
     }
     private final edgeDriverContext context;
     private AFPPreapprivals afppre;
+    private AFPUtilities afpu=new AFPUtilities();
 
     public AFPPreApproval(edgeDriverContext context) {
         this.context = context;

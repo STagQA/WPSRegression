@@ -55,7 +55,6 @@ concept.supplier.id=${env:SUPPLIER_ID}
       steps {
         // run Maven with optional extra flags
         bat 'mvn -B clean test -Dtest=MainRunner'
-'
       }
     }
   }

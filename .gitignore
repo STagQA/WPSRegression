@@ -42,3 +42,6 @@ build/
 
 ###credentials
 config.properties
+
+##NOt include profile
+test-profile

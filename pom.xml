@@ -108,6 +108,14 @@
       <artifactId>webdrivermanager</artifactId>
       <version>5.9.2</version> <!-- use latest stable -->
     </dependency>
+  <!--new manager selenium version-->
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>4.35.0</version>
+    </dependency>
+
+
 
 
   </dependencies>

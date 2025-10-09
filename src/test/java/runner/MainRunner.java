@@ -1,7 +1,7 @@
 package runner;
 
 
-import conceptmain.utilities.CucumberReportGenerator;
+//import conceptmain.utilities.CucumberReportGenerator;
 import io.cucumber.java.AfterAll;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -9,7 +9,6 @@ import org.apache.logging.log4j.core.LoggerContext;
 import org.junit.AfterClass;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
-
 import java.io.File;
 
 @RunWith(Suite.class)

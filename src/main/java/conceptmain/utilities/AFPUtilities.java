@@ -54,4 +54,11 @@ public class AFPUtilities extends AFPDriver {
         return result;
     }
 
+    public void waitpageload(WebDriver driver,int digit) {
+        new WebDriverWait(driver, Duration.ofSeconds(digit))
+                .until(WebDriver -> Objects.requireNonNull(((JavascriptExecutor) WebDriver)
+                        .executeScript("return document.readyState")).equals("complete"));
+    }
+
+
 }

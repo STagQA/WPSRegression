@@ -159,9 +159,7 @@ public class smokeTest extends Utilities {
     public void  clickOnPlusSignButton(){
         plusSignButton.click();
     }
-    @CacheLookup
-    @FindBy(css = "[class='ltr detail helpdesk Evolution   t-chrome t-chrome139']")
-    WebElement newWOWindow;
+
     public boolean newWOWindow() {
         String main = driver.getWindowHandle();
         Set<String> allWindows = driver.getWindowHandles();
@@ -169,12 +167,18 @@ public class smokeTest extends Utilities {
             if (!windowHandle.equals(main)) {
                 waitpageload(5);
                 driver.switchTo().window(windowHandle);
+                System.out.println(driver.getTitle());
                 driver.manage().window().maximize();
             }}
-            if (newWOWindow.isDisplayed())
-                return true;
+        By locator=By.id("ctl00_ctl00_detailHeaderPlaceHolder_labelDisplayText");
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            WebElement newWOWindow = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+            return newWOWindow.isDisplayed();
+        }catch(TimeoutException e) {
+            //If element did not appear after waiting as well
             return false;
-
+        }
     }
 
     @CacheLookup

@@ -99,7 +99,7 @@ Feature:This file contains basic check and health of the application
      And User click on History button
      And User click on filter WO by id tab and verify WO appear "CWR:1323"
 
-    @Smoke13 @Smoke #Purpose is to check whole scenario end to end an dchecking all functionalities of WO
+      #Purpose is to check whole scenario end to end an dchecking all functionalities of WO
     Scenario Outline:Validate Mandatory Pre-Invoice Audit for High-Cost WOs Without Approved Quotes
       Given User lands on MainPage
       When User click on Work Order Management Tab
@@ -169,7 +169,7 @@ Feature:This file contains basic check and health of the application
       #|Air Con \| HS- Air Con Fault - Repair|MFR - MITIE FM Reactive|Mitie|
 
 
-  @smoke13 @Temp @Smoke
+  @smoke14 @Temp @Smoke
   Scenario: Checking mainWindow left Panel options are working
     Given User login to Concept
     When User click on Work Order Management Tab

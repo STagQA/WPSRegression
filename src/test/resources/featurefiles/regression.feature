@@ -97,11 +97,11 @@ Feature: Happy path scenarios
       And User click on AFP main panel option "SubmitAFP"
       And User click on AFP main panel option "PreapproveAFP"
       And User verify it is on AFPPreapproveTab
-#      And User select AFP catagory as "Variable"
-#      And User click on subcatagory and choose as "BAU"
+ #     And User select AFP catagory as "Variable"
+  #    And User click on subcatagory and choose as "BAU"
       And User click on AFP main panel option "SubmitAFP"
       And User verify it is on "Submit AFP" page
-      And User click on contactGroupId and select option as "Cushman & Wakefield"
+      And User click on contactGroupId and select option as "Cushman & Wakefield (PRJ)"
       And User select AFP catagory as "Variable"
       And User click on subcatagory and choose as "BAU"
       And User filter the child work order

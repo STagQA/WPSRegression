@@ -369,6 +369,8 @@ public class smokeSteps {
                 Runnable logger;
                 switch(tabName){
                     case "Work Orders":
+                        Thread.sleep(500);
+                        
                         locator=ut.parseLocator(spec);
                         result=ut.isDisplayed(locator);
                         logger=result ? ()->log.info("ASSERTION PASS:clicking "+tabName+" Tab WO are visible")
@@ -376,6 +378,8 @@ public class smokeSteps {
                         logger.run();
                         break;
                     case "Work Order Appointments":
+                        Thread.sleep(500);
+
                         locator=ut.parseLocator(spec);
                         result=ut.isDisplayed(locator);
                         logger=result ? ()->log.info("ASSERTION PASS:Clicking "+tabName+"  Appointment type filter is visible")
@@ -383,6 +387,8 @@ public class smokeSteps {
                         logger.run();
                         break;
                     case "Historic PPM Issues":
+                        Thread.sleep(500);
+
                         locator=ut.parseLocator(spec);
                         result=ut.isDisplayed(locator);
                         logger=result ? ()->log.info("ASSERTION PASS:Clicking "+tabName+"  Top panel Historic PPM text is visible")
@@ -390,6 +396,8 @@ public class smokeSteps {
                         logger.run();
                         break;
                     case "Issue PPMs":
+                        Thread.sleep(500);
+
                         locator=ut.parseLocator(spec);
                         result=ut.isDisplayed(locator);
                         logger=result ? ()->log.info("ASSERTION PASS:Clicking "+tabName+"  PPM Details Filter tab is visible")
@@ -397,6 +405,8 @@ public class smokeSteps {
                         logger.run();
                         break;
                     case "Scheduled Work Order Templates":
+                        Thread.sleep(500);
+
                         locator=ut.parseLocator(spec);
                         result=ut.isDisplayed(locator);
                         logger=result ? ()->log.info("ASSERTION PASS:Clicking "+tabName+"  scheduled WO template sorting is visible")
@@ -404,6 +414,8 @@ public class smokeSteps {
                         logger.run();
                         break;
                     case "Timesheets":
+                        Thread.sleep(500);
+
                         locator=ut.parseLocator(spec);
                         result=ut.isDisplayed(locator);
                         logger=result ? ()->log.info("ASSERTION PASS:Clicking "+tabName+"  top panel TIme Records Text is visible")
@@ -411,6 +423,8 @@ public class smokeSteps {
                         logger.run();
                         break;
                     case "Work Permits":
+                        Thread.sleep(500);
+
                         locator=ut.parseLocator(spec);
                         result=ut.isDisplayed(locator);
                         logger=result ? ()->log.info("ASSERTION PASS:Clicking "+tabName+"  permit title sorting is visible")

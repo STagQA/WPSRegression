@@ -6,9 +6,11 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CucumberReportGenerator {
 
@@ -24,10 +26,20 @@ public class CucumberReportGenerator {
             System.err.println("Failed to delete old report directory: " + e.getMessage());
         }
         //Old method
-        List<String> jsonFiles = Arrays.asList(
+        List<String> candidates = Arrays.asList(
                 "target/cucumber-report/cucumber.json",
                 "target/rerun-report/cucumber.json"
         );
+
+        //trying to solve fresh run error
+        List<String> jsonFiles = candidates.stream()
+                .filter(p -> Files.exists(Paths.get(p)))
+                .collect(Collectors.toList());
+
+        if (jsonFiles.isEmpty()) {
+            System.err.println("[CucumberReport] No JSON files found. Skipping report generation.");
+            return; // avoid ValidationException
+        }
 
         //New ended
         Configuration config = new Configuration(reportOutputDirectory, "Combined Report");
