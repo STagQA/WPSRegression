@@ -30,7 +30,12 @@ public class Utilities extends ManageDriver {
     }
 
     public void clickonElementsimple(WebElement element) {
-        element.click();
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(10))
+                    .until(ExpectedConditions.elementToBeClickable(element)).click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
     }
 
     public String fetchText(WebElement element) {
@@ -189,58 +194,80 @@ public class Utilities extends ManageDriver {
 
         while (clicks < max) {
             try {
+                // Only consider VISIBLE matches
                 List<WebElement> matchOptions = driver.findElements(option);
-                if (!matchOptions.isEmpty()) {
-                    WebElement match = matchOptions.get(0);
-                    if (!match.isDisplayed()) {
-                        log.info("Dropdown option already selected or not shown. Skipping.");
-                       return;
-                    }
+                WebElement visibleMatch = null;
+                for (WebElement m : matchOptions) {
+                    try {
+                        if (m.isDisplayed()) {
+                            visibleMatch = m;
+                            break;
+                        }
+                    } catch (StaleElementReferenceException ignore) {}
+                }
 
-                    // ✅ Re-locate element fresh before interacting
-                    WebElement scrollTarget = driver.findElement(option);
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", scrollTarget);
-
-                    // ⬇️ Step 2: Wait for element to be clickable (re-fetch again)
-                    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-                    WebElement clickableTarget = wait.until(ExpectedConditions.elementToBeClickable(option));
-
-                    // ⬇️ Step 3: Click (final re-fetch to avoid stale)
-                    WebElement clickTarget = driver.findElement(option);
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", clickTarget);
-
-                    log.info("Clicked on: "+option);
+                if (visibleMatch != null) {
+                    ((JavascriptExecutor) driver).executeScript(
+                            "arguments[0].scrollIntoView({block:'center'});", visibleMatch
+                    );
+                    new WebDriverWait(driver, Duration.ofSeconds(5))
+                            .until(ExpectedConditions.elementToBeClickable(visibleMatch));
+                    ((JavascriptExecutor) driver).executeScript(
+                            "arguments[0].click();", visibleMatch
+                    );
+                    log.info("Clicked on: " + option);
                     return;
                 }
 
-                // Handle Show More logic
+                // No visible match — click Show More
                 List<WebElement> showMoreElements = driver.findElements(showmoreTab);
-                if (!showMoreElements.isEmpty()) {
-                    WebElement showMore = showMoreElements.get(0);
-                    if (showMore.isDisplayed() && showMore.isEnabled()) {
-                        showMore.click();
+                boolean clicked = false;
+                for (WebElement sm : showMoreElements) {
+                    if (sm.isDisplayed()) {
+                        int itemCountBefore = driver.findElements(By.xpath("//li")).size();
+
+                        WebElement parentDiv = sm.findElement(By.xpath("./.."));
+                        ((JavascriptExecutor) driver).executeScript(
+                                "arguments[0].style.cursor = 'pointer';", parentDiv
+                        );
+
+                        new Actions(driver).moveToElement(sm).perform();
+
+                        ((JavascriptExecutor) driver).executeScript(
+                                "var evt = new MouseEvent('mousedown', {bubbles:true, cancelable:true});" +
+                                        "arguments[0].dispatchEvent(evt);" +
+                                        "var evt2 = new MouseEvent('mouseup', {bubbles:true, cancelable:true});" +
+                                        "arguments[0].dispatchEvent(evt2);" +
+                                        "arguments[0].click();",
+                                sm
+                        );
+
+                        new WebDriverWait(driver, Duration.ofSeconds(10))
+                                .until(d -> d.findElements(By.xpath("//li")).size() > itemCountBefore);
+
                         clicks++;
-                    } else {
-                        System.out.println("Show More is disabled");
+                        clicked = true;
+                        log.info("Show More clicked. Attempt: " + clicks);
                         break;
                     }
-                } else {
-                    System.out.println("Show More not present");
+                }
+
+                if (!clicked) {
+                    log.info("Show More not visible or not found");
                     break;
                 }
 
             } catch (StaleElementReferenceException e) {
-                System.out.println("Caught stale element, retrying...");
+                log.info("Stale element, retrying...");
                 clicks++;
             } catch (TimeoutException e) {
-                System.out.println("Timeout waiting for element to be clickable");
+                log.info("Timeout waiting, retrying...");
                 clicks++;
             }
         }
 
         throw new NoSuchElementException("Option not found after " + max + " attempts: " + option);
     }
-
 
     public void clickUsingJavaScript(WebElement element){
         JavascriptExecutor js = (JavascriptExecutor) driver;

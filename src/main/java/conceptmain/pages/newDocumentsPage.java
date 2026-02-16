@@ -60,7 +60,7 @@ public class newDocumentsPage extends Utilities {
     WebElement browseButton;
 
     public void uploadDocument(){
-        Path upload= Paths.get("src/test/resources/testData","doc.docx").toAbsolutePath();
+        Path upload= Paths.get("src/test/resources/testData","doc.pdf").toAbsolutePath();
         System.out.println(upload);
         browseButton.sendKeys(upload.toString());
         /*browseButton.sendKeys("C:/PERSONAL/automation upload file/doc.docx");*/

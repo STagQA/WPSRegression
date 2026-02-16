@@ -43,7 +43,7 @@ concept.password=${env:CONCEPT_PASS}
 concept.supplier.id=${env:SUPPLIER_ID}
 "@ | Set-Content -Path $configPath -Encoding UTF8
 
-            Write-Host "✅ config.properties created at $configPath"
+            Write-Host "config.properties created at $configPath"
             Write-Host "browser=${env:BROWSER}"
             Write-Host "baseUrl=${env:BASE_URL}"
           '''

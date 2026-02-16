@@ -1,11 +1,11 @@
 Feature:This file contains basic check and health of the application
-  @Smoket0 @Smoke @Temp
+  @Smoke0 @Smoke @Temp
   Scenario:The current URl schemes should be HTTPS
     When User Open Concept and check URL
     And User assert it with HTTPS
     And User fetch cookies
 
-  @smoket1 @Smoke #Logout test
+  @smoke1 @Smoke #Logout test
   Scenario:Checking login and and Logout functionality
     Given User lands On Concept login Page
     And User Logout successfully from profile with initials 'SP'

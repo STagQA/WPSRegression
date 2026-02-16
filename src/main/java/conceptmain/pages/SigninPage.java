@@ -30,7 +30,7 @@ public class SigninPage extends Utilities {
 
 
     public void enterID(){
-        idTab.sendKeys("Shubham Panchal");
+        idTab.sendKeys("Shubham");
     }
 
     public void enter_password(){

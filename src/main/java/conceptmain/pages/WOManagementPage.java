@@ -136,9 +136,9 @@ public class WOManagementPage extends Utilities {
         select.selectByVisibleText(servType);
     }
 
-    public void generateWorkOrder(boolean answer,String problemTypeOption,String contractTypeOptions,String buildingTypeOptions,String locationTypeOptions,String sourceTypeOptions,String servType) throws InterruptedException {
+    public void generateWorkOrder(boolean answer,String problemTypeOption,String contractTypeOptions,String buildingTypeOptions,String locationTypeOptions,String sourceTypeOptions) throws InterruptedException {
         String main = driver.getWindowHandle();
-        By WOshowMoreID=By.id("ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteProblem_comboBox_MoreResultsBox");
+        By WOshowMoreID=By.xpath("//div[@id='ctl00_ctl00_contentPlaceHolderRoot_TaskSelectorsPlaceHolder_ctl00_autoCompleteBuilding_comboBox_MoreResultsBox']");
         if (answer) {
             clickOnAdvancedHelpdeskTab();
             log.info("CLICKED ON ADVANCED HELPDESK");
@@ -186,8 +186,8 @@ public class WOManagementPage extends Utilities {
                    *//* selectByClickingShowMore(selectLocationFromOption,WOshowMoreID);*//*
                     clickUsingJavaScript(selectLocationFromOption);*/
                     Thread.sleep(500);
-                    Select select = new Select(serviceTypeTab);
-                    select.selectByVisibleText(servType);
+//                    Select select = new Select(serviceTypeTab);
+//                    select.selectByVisibleText(servType);
                    /* selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);*/
                     saveWOButton.click();
                     Thread.sleep(5000);

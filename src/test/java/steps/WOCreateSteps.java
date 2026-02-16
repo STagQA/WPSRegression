@@ -24,15 +24,6 @@ public class WOCreateSteps {
     }
 
    //by default make it true in order to generate new WO ,false to work on prevoiuse one
-    @And("User click on AdvancedHelpDesk and create new WO with {string},{string},{string},{string},{string},{string} credentials")
-    public void userClickOnAdvancedHelpDeskAndCreateNewWOWithCredentials(String problemTypeOption, String contractTypeOption, String buildingTypeOption, String locationTypeOption, String sourceTypeOption, String servType) throws InterruptedException {
-        wom.generateWorkOrder(true,problemTypeOption,contractTypeOption,buildingTypeOption,locationTypeOption,sourceTypeOption,servType);
-        String name=wom.returnWOName();
-        TestContext.setWorkOrderName(name);
-        log.info("Created WorkOrder Name: "+name);
-        String workOrderID=TestContext.getWorkOrderName().split("-")[0];
-        System.out.println(name);
-    }
 
     @And("User comeback on main Work Order page")
     public void userComebackOnMainWorkOrderPage() throws InterruptedException {
@@ -43,4 +34,13 @@ public class WOCreateSteps {
         Thread.sleep(500);
     }
 
+    @And("User click on AdvancedHelpDesk and create new WO with {string},{string},{string},{string},{string} credentials")
+    public void userClickOnAdvancedHelpDeskAndCreateNewWOWithCredentials(String problemTypeOption, String contractTypeOption, String buildingTypeOption, String locationTypeOption, String sourceTypeOption) throws InterruptedException {
+        wom.generateWorkOrder(false,problemTypeOption,contractTypeOption,buildingTypeOption,locationTypeOption,sourceTypeOption);
+        String name=wom.returnWOName();
+        TestContext.setWorkOrderName(name);
+        log.info("Created WorkOrder Name: "+name);
+        String workOrderID=TestContext.getWorkOrderName().split("-")[0];
+        System.out.println(name);
+    }
 }
