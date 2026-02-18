@@ -2,6 +2,8 @@ package conceptmain.pages;
 
 import conceptmain.utilities.Utilities;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -40,5 +42,20 @@ public class newLognotesPage extends Utilities {
     }
     public void commentOnLogNoteTab(String string){
         commentBox.sendKeys(string);
+    }
+
+    By missingComment = By.cssSelector("#ctl00_ctl00_ctl33_contentPanel");
+    By missingCommentOkButton = By.cssSelector("#ctl00_ctl00_ctl33_ctl01");
+    public boolean missingTextValidationMessage(){
+        try {
+             if(isDisplayedquick(missingComment)){
+                 WebElement okButton = driver.findElement(missingCommentOkButton);
+                 clickUsingAction(okButton);
+                 return true;
+                 }
+            } catch (TimeoutException | NoSuchElementException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 }

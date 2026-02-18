@@ -2,10 +2,8 @@ package runner;
 
 
 
-import conceptmain.utilities.CucumberReportGenerator;
 import io.cucumber.junit.Cucumber;
 import io.cucumber.junit.CucumberOptions;
-import org.junit.AfterClass;
 import org.junit.runner.RunWith;
 
 @RunWith(Cucumber.class)
@@ -16,7 +14,7 @@ import org.junit.runner.RunWith;
         ,"json:target/cucumber-report/cucumber.json"
         ,"rerun:target/failed_scenarios.txt"
          }
-         ,tags = "@Smoke"
+         ,tags = "@WPS001"
         ,monochrome = true
 )
 public class TestRunner {

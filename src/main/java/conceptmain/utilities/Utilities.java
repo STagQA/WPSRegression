@@ -140,9 +140,64 @@ public class Utilities extends ManageDriver {
         System.out.println("Desired option NOT visible — will attempt show more scrolling.");
     }
 
+    public void typeFirstFiveCharsAndBeginDropdownSearch(WebElement inputField, String fullOptionText, By optionLocator, By showMoreTabLocator) {
+        if (fullOptionText == null || fullOptionText.length() < 2) {
+            throw new IllegalArgumentException("Input must have at least 2 characters.");
+        }
+
+        String firstTwo = fullOptionText.substring(0, 5);
+
+        // Step 1: Click & clear
+        inputField.click();
+        inputField.clear();
+
+        // Step 2: Type first two chars
+        inputField.sendKeys(firstTwo);
+
+        // Step 3: Wait for any dropdown <li> to appear (indicating DOM updated)
+        By genericDropdownItem = By.xpath("//li");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(genericDropdownItem));
+        } catch (TimeoutException e) {
+            System.out.println("Dropdown list did not appear after sending: " + firstTwo);
+            log.info("Dropdown list did not appear after sending: " + firstTwo);
+        } catch (StaleElementReferenceException e){
+            System.out.println("Stale element not found");
+            log.info("Stale element");
+        }
+
+        // Step 4: Check if exact match is already visible
+        WebDriverWait optionWait=new WebDriverWait(driver,Duration.ofSeconds(5));
+        try{
+            optionWait.ignoring(StaleElementReferenceException.class)
+                    .until(ExpectedConditions.visibilityOfElementLocated(optionLocator));
+        }catch(TimeoutException e){
+            log.info("Dezired correct option not available yet");
+        }
+        //refind
+        List<WebElement> possibleMatches = driver.findElements(optionLocator);
+        for (WebElement match : possibleMatches) {
+            try {
+                if (match.isDisplayed() && match.getText().trim().equalsIgnoreCase(fullOptionText)) {
+                    System.out.println("Desired option already present after typing two characters.");
+                    log.info("Desired option already present after typing two characters.");
+                    return; // Let selectByClickingShowMore() handle click
+                }
+            }catch(StaleElementReferenceException ignore){
+
+            }
+        }
+
+        // Step 5: If not found, let your show-more logic deal with it
+        System.out.println("Desired option NOT visible — will attempt show more scrolling.");
+    }
+
 
     //new
     public void clickAndClearTab(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", element);
         waitTillElementisVisibleorclickable(element);
         element.click();
         element.clear();
@@ -189,7 +244,7 @@ public class Utilities extends ManageDriver {
 
     //latest
     public void selectByClickingShowMore(By option, By showmoreTab) {
-        int max = 20;
+        int max = 200;
         int clicks = 0;
 
         while (clicks < max) {
@@ -400,10 +455,25 @@ public class Utilities extends ManageDriver {
         }
     }
     public boolean isDisplayed(By by){
-        WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(10));
-        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
-        boolean result=element.isDisplayed();
-        return result;
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+           return element.isDisplayed();
+
+        } catch (TimeoutException | NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public boolean isDisplayedquick(By by){
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
+            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+            return element.isDisplayed();
+
+        } catch (TimeoutException | NoSuchElementException e) {
+            return false;
+        }
     }
     public By parseLocator(String spec){
         String[] parts=spec.split(":",2);

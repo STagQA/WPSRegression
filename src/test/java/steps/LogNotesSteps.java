@@ -11,8 +11,17 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.assertj.core.api.SoftAssertionError;
 import org.assertj.core.api.SoftAssertions;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+import static conceptmain.driverfactory.ManageDriver.driver;
 
 public class LogNotesSteps {
 
@@ -22,6 +31,8 @@ public class LogNotesSteps {
     WOManagementPage wom=new WOManagementPage();
     LognotesPage lp=new LognotesPage();
     newLognotesPage nlp = new newLognotesPage();
+
+    public String  commentToBeMake;
 
     static {
         log = LogManager.getLogger(LogNotesSteps.class);
@@ -99,8 +110,54 @@ public class LogNotesSteps {
     }
 
     @And("User click on Save and close Button of LognoteTab")
-    public void userClickOnSaveAndCloseButtonOfLognoteTab() {
-       nlp.clickOnSaveAndCloseButtonOfLogNotes();
+    public void userClickOnSaveAndCloseButtonOfLognoteTab() throws InterruptedException {
+        int windowsBefore = driver.getWindowHandles().size();
+
+        nlp.clickOnSaveAndCloseButtonOfLogNotes();
+
+        Thread.sleep(2000); // let save action complete
+
+        int windowsNow = driver.getWindowHandles().size();
+
+        if (windowsNow == windowsBefore) {
+            // Window DIDN'T close = popup appeared, handle it
+            log.info("Popup appeared - accepting and filling comment");
+            By missingCommentOkButton = By.cssSelector("#ctl00_ctl00_ctl33_ctl01");
+            WebElement okButton = driver.findElement(missingCommentOkButton);
+            ut.clickUsingAction(okButton);
+            nlp.clickAndClearCommentBox();
+            nlp.commentOnLogNoteTab(commentToBeMake);
+            nlp.clickOnSaveAndCloseButtonOfLogNotes();
+            Thread.sleep(2000); // wait for second save to close window
+        } else {
+            // Window closed = no popup, save was successful
+            log.info("No popup - save successful");
+        }
+
+        // Switch to last remaining window
+        Set<String> remaining = driver.getWindowHandles();
+        List<String> handles = new ArrayList<>(remaining);
+        driver.switchTo().window(handles.get(handles.size() - 1));
+//        int windowsBefore = driver.getWindowHandles().size();
+//       nlp.clickOnSaveAndCloseButtonOfLogNotes();
+//       try {
+        //boolean result = nlp.missingTextValidationMessage();
+//           if (result) {
+//               nlp.clickAndClearCommentBox();
+//               nlp.commentOnLogNoteTab(commentToBeMake);
+//               nlp.clickOnSaveAndCloseButtonOfLogNotes();
+//           }
+//       }catch(Exception e){
+//         log.info("Lognote comment box pop up not appear");
+//       }
+//
+//        // WAIT for window to actually close
+//        new WebDriverWait(driver, Duration.ofSeconds(10))
+//                .until(d -> d.getWindowHandles().size() < windowsBefore);
+//        Set<String> remaining = driver.getWindowHandles();
+//        log.info("Windows after close: " + remaining.size());
+//        List<String> handles = new ArrayList<>(remaining);
+//        driver.switchTo().window(handles.get(handles.size() - 1));
        /*ut.waitTillNumberOfWindowsAppear(2);*/
     }
 
@@ -132,6 +189,7 @@ public class LogNotesSteps {
 
     @And("User make comment as {string}")
     public void userMakeCommentAs(String string) {
+        commentToBeMake = string;
         nlp.clickAndClearCommentBox();
         nlp.commentOnLogNoteTab(string);
     }

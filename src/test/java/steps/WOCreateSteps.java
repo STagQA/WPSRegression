@@ -36,7 +36,7 @@ public class WOCreateSteps {
 
     @And("User click on AdvancedHelpDesk and create new WO with {string},{string},{string},{string},{string} credentials")
     public void userClickOnAdvancedHelpDeskAndCreateNewWOWithCredentials(String problemTypeOption, String contractTypeOption, String buildingTypeOption, String locationTypeOption, String sourceTypeOption) throws InterruptedException {
-        wom.generateWorkOrder(false,problemTypeOption,contractTypeOption,buildingTypeOption,locationTypeOption,sourceTypeOption);
+        wom.generateWorkOrder(true,problemTypeOption,contractTypeOption,buildingTypeOption,locationTypeOption,sourceTypeOption);
         String name=wom.returnWOName();
         TestContext.setWorkOrderName(name);
         log.info("Created WorkOrder Name: "+name);

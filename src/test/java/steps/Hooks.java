@@ -60,34 +60,34 @@ public class Hooks extends Utilities {
 
     }*/
 
-    @After
-    public void tearDown(Scenario scenario) throws IOException {
-        if (scenario.isFailed()) {
-            String scenairoName = scenario.getName().replaceAll(" ", "_");
-            String screenshotPath = takeScreenshot(driver,scenairoName);
-            System.out.println(screenshotPath);
-            ExtentReportManager.logFailure("scenario failed: " + scenario.getName());
-
-            //cuucmber report screenshot attech
-            byte[] screenshotBytes = Files.readAllBytes(Paths.get(screenshotPath));
-            scenario.attach(screenshotBytes, "image/png", "Failure Screenshot");
-
-
-            ExtentReportManager.attachScreenshotToReport(screenshotPath);
-           /* try {
-             *//*   ExtentReportManager.bse64screenshot();*//*
-                ExtentReportManager.attachScreenshotToReport(screenshotPath);
-                System.out.println("attech screen shot executed");
-            } catch (Exception e) {
-                e.printStackTrace();
-            }*/
-              /*takeScreenshot(driver,scenairoName);*/
-        }
-        log.info("========================END SCENARIO====================================");
-        ThreadContext.clearMap();//log4j file
-        ExtentReportManager.flushReport();
-        closebrowser();
-    }
+//    @After
+//    public void tearDown(Scenario scenario) throws IOException {
+//        if (scenario.isFailed()) {
+//            String scenairoName = scenario.getName().replaceAll(" ", "_");
+//            String screenshotPath = takeScreenshot(driver,scenairoName);
+//            System.out.println(screenshotPath);
+//            ExtentReportManager.logFailure("scenario failed: " + scenario.getName());
+//
+//            //cuucmber report screenshot attech
+//            byte[] screenshotBytes = Files.readAllBytes(Paths.get(screenshotPath));
+//            scenario.attach(screenshotBytes, "image/png", "Failure Screenshot");
+//
+//
+//            ExtentReportManager.attachScreenshotToReport(screenshotPath);
+//           /* try {
+//             *//*   ExtentReportManager.bse64screenshot();*//*
+//                ExtentReportManager.attachScreenshotToReport(screenshotPath);
+//                System.out.println("attech screen shot executed");
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }*/
+//              /*takeScreenshot(driver,scenairoName);*/
+//        }
+//        log.info("========================END SCENARIO====================================");
+//        ThreadContext.clearMap();//log4j file
+//        ExtentReportManager.flushReport();
+//        closebrowser();
+//    }
 
 
     private String getFeatureNameFromScenario(Scenario scenario) {

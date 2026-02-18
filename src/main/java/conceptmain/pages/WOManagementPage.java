@@ -153,30 +153,40 @@ public class WOManagementPage extends Utilities {
                     driver.switchTo().window(windowHandle);
                     driver.manage().window().maximize();
                    /* ((JavascriptExecutor) driver).executeScript("document.body.style.zoom='90%';");*/
+
+//                    problem type stuff
                     clickAndClearTab(problemTypeTab);
                     /*sendFirstTwoChar(problemTypeTab,problemTypeOption);*/
                     By selectProblemFromOption=By.xpath("//li[text()='"+problemTypeOption+"']");
-                    typeFirstTwoCharsAndBeginDropdownSearch(problemTypeTab,problemTypeOption,selectProblemFromOption,WOshowMoreID);
+                    typeFirstFiveCharsAndBeginDropdownSearch(problemTypeTab,problemTypeOption,selectProblemFromOption,WOshowMoreID);
                     selectByClickingShowMore(selectProblemFromOption,WOshowMoreID);
                    /* problemTypeTab.sendKeys(Keys.ENTER);*/
-                    clickAndClearTab(contractTab);
+
+
+//                    clickAndClearTab(contractTab);
                    /* sendFirstTwoChar(contractTab,contractTypeOptions);*/
-                    By selectContractFromOption=By.xpath("//li[text()='"+contractTypeOptions+"']");
-                    typeFirstTwoCharsAndBeginDropdownSearch(contractTab,contractTypeOptions,selectContractFromOption,WOshowMoreID);
-                    selectByClickingShowMore(selectContractFromOption,WOshowMoreID);
+//                    By selectContractFromOption=By.xpath("//li[text()='"+contractTypeOptions+"']");
+//                    typeFirstTwoCharsAndBeginDropdownSearch(contractTab,contractTypeOptions,selectContractFromOption,WOshowMoreID);
+//                    selectByClickingShowMore(selectContractFromOption,WOshowMoreID);
+
                     clickAndClearTab(buildingTab);
+//                    buildingTab.sendKeys(buildingTypeOptions);
                     /*sendFirstTwoChar(buildingTab,buildingTypeOptions);*/
                     By selectBuildingFromOption=By.xpath("//li[text()='"+buildingTypeOptions+"']");
-                    typeFirstTwoCharsAndBeginDropdownSearch(buildingTab,buildingTypeOptions,selectBuildingFromOption,WOshowMoreID);
+                    //enter first five for building only
+                    typeFirstFiveCharsAndBeginDropdownSearch(buildingTab,buildingTypeOptions,selectBuildingFromOption,WOshowMoreID);
                     selectByClickingShowMore(selectBuildingFromOption,WOshowMoreID);
                    /* ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", sourceTab);
                     ((JavascriptExecutor) driver).executeScript("arguments[0].click()",sourceTab);
                      sourceTab.clear();*/
+
+
                     clickAndClearTab(sourceTab);
                   /*  sendFirstTwoChar(sourceTab,sourceTypeOptions);*/
                     By selectSourceFromOption=By.xpath("//li[text()='"+sourceTypeOptions+"']");
-                    typeFirstTwoCharsAndBeginDropdownSearch(sourceTab,sourceTypeOptions,selectSourceFromOption,WOshowMoreID);
+                    typeFirstFiveCharsAndBeginDropdownSearch(sourceTab,sourceTypeOptions,selectSourceFromOption,WOshowMoreID);
                     selectByClickingShowMore(selectSourceFromOption,WOshowMoreID);
+
                     clickAndClearTab(locationTab);
                     //new
                     By selectLocationFromOption=By.xpath("//li[text()='"+locationTypeOptions+"']");
